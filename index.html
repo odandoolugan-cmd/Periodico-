@@ -574,7 +574,7 @@ const FallbackIA = {
         if (this.cache.has(key)) return this.cache.get(key);
         try {
             const r = await fetchConTimeout(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(palabra)}&max=5`, {}, 4000);
-            const d = await res.json();
+            const d = await r.json();
             const sinonimos = d.map(w => w.word).filter(w => w && w.toLowerCase() !== palabra.toLowerCase());
             this.stats.datamuse++;
             this.cache.set(key, sinonimos);
@@ -589,7 +589,7 @@ const FallbackIA = {
         try {
             const r = await fetchConTimeout(`https://api.wordnik.com/v4/word.json/${encodeURIComponent(palabra)}/definitions?limit=2&api_key=demo`, {}, 4000);
             if (!r.ok) return [];
-            const d = await res.json();
+            const d = await r.json();
             const definiciones = (d || []).map(x => x.text).filter(Boolean);
             this.stats.wordnik++;
             this.cache.set(key, definiciones);
@@ -609,7 +609,7 @@ const FallbackIA = {
                 body: formData.toString()
             }, 8000);
             if (!r.ok) return null;
-            const d = await res.json();
+            const d = await r.json();
             this.stats.languagetool++;
             return d.matches || [];
         } catch(e) { return null; }
@@ -827,10 +827,9 @@ const agentReach = {
 // ═══════════════════════════════════════════════════════════
 async function buscarHackerNews(tema) {
     try {
-        const fechaHace7Dias = Math.floor((Date.now() - 7 * 24 * 60 * 60 * 1000) / 1000);
-const url = `https://hn.algolia.com/api/v1/search?query=Ecuador&tags=story&numericFilters=created_at_i>${fechaHace7Dias}`; 
-            const res = await fetch(url);
-            const data = await res.json();
+        const r = await fetchConTimeout(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(tema)}&hitsPerPage=10`, {}, TIMEOUT_API_NEWS);
+        const data = await res.json();
+        const items = (d.hits || []).map((a, i) => ({
             id: `hn_${Date.now()}_${i}`, titulo: a.title || a.story_title, resumen: (a.story_text || '').substring(0, 200),
             fuente: 'Hacker News', fecha: new Date(a.created_at).toLocaleDateString('es-ES'),
             categoria: 'internacional', categoriaNombre: '💻 Hacker News', url: a.url, api: 'Hacker News'
@@ -843,7 +842,7 @@ const url = `https://hn.algolia.com/api/v1/search?query=Ecuador&tags=story&numer
 async function buscarWikipedia(tema) {
     try {
         const r = await fetchConTimeout(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(tema)}&format=json&origin=*&srlimit=5`, {}, TIMEOUT_API_NEWS);
-        const d = await res.json();
+        const d = await r.json();
         const items = (d.query?.search || []).map((a, i) => ({
             id: `wiki_${Date.now()}_${i}`, titulo: a.title, resumen: a.snippet?.replace(/<[^>]+>/g, ''),
             fuente: 'Wikipedia', fecha: new Date().toLocaleDateString('es-ES'),
@@ -859,7 +858,7 @@ async function buscarGDELT(tema) {
     try {
         const r = await fetchConTimeout(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(tema)}&mode=artlist&maxrecords=10&format=json`, {}, TIMEOUT_API_NEWS);
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        const d = await res.json();
+        const d = await r.json();
         const items = (d.articles || []).map((a, i) => ({
             id: `gdelt_${Date.now()}_${i}`, titulo: a.title, resumen: a.title,
             fuente: a.domain, fecha: a.seendate, categoria: 'internacional',
@@ -873,7 +872,7 @@ async function buscarGDELT(tema) {
 async function buscarReddit(tema) {
     try {
         const r = await fetchConTimeout(`https://www.reddit.com/search.json?q=${encodeURIComponent(tema)}&limit=8`, {}, TIMEOUT_API_NEWS);
-        const d = await res.json();
+        const d = await r.json();
         const items = (d.data?.children || []).map((a, i) => ({
             id: `reddit_${Date.now()}_${i}`, titulo: a.data.title, resumen: (a.data.selftext || '').substring(0, 200),
             fuente: `r/${a.data.subreddit}`, fecha: new Date(a.data.created_utc * 1000).toLocaleDateString('es-ES'),
