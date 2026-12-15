@@ -391,6 +391,8 @@
 <script src="lib/integracion_setun.js"></script>
 <script src="lib/consola_debug.js"></script>
 <script src="lib/parche_hn.js"></script>
+<script src="github-writer.js"></script>
+<script src="evolucion-real.js"></script>
 <script type="module">
 // ═══════════════════════════════════════════════════════════
 // 🔧 UTILIDADES GLOBALES
@@ -441,6 +443,8 @@ class Core403M {
         this.consultas = 0;
         this.temas = {};
         this.evoluciones = 0;
+        this.proveedorStats = {};
+        this.pesos = {};
         this.agentes = [
             { id: 'procesador', nombre: '⚙️ Procesador' },
             { id: 'evolucionador', nombre: '🧬 Evolucionador' },
@@ -455,12 +459,18 @@ class Core403M {
         document.getElementById('coreStatus').textContent = '✅ Activo';
         document.getElementById('coreAgentes').textContent = this.agentes.length;
         setInterval(() => {
-            this.evoluciones++;
-            document.getElementById('coreEvoluciones').textContent = this.evoluciones;
-            document.getElementById('coreCache').textContent = Math.min(500, this.evoluciones * 3 + Object.keys(this.temas).length * 2);
-            this.guardar();
+            if (window.evolucionReal) window.evolucionReal.evolucionar();
+            else { this.evoluciones++; document.getElementById('coreEvoluciones').textContent = this.evoluciones; }
         }, 60000);
         Diagnostico.log(`Core 403M activado con ${this.agentes.length} agentes`, 'ok');
+    }
+    registrarResultadoIA(proveedor, exito, latenciaMs) {
+        if (!this.proveedorStats) this.proveedorStats = {};
+        if (!this.proveedorStats[proveedor]) this.proveedorStats[proveedor] = { ok: 0, fail: 0, latenciaTotal: 0, llamadas: 0 };
+        const s = this.proveedorStats[proveedor];
+        s.llamadas++; if (exito) s.ok++; else s.fail++;
+        s.latenciaTotal += latenciaMs;
+        this.guardar();
     }
     registrar(tema) {
         this.consultas++;
@@ -469,13 +479,15 @@ class Core403M {
         document.getElementById('coreTemas').textContent = Object.keys(this.temas).length;
         this.guardar();
     }
-    guardar() { try { localStorage.setItem('core403m_v13', JSON.stringify({ consultas: this.consultas, temas: this.temas, evoluciones: this.evoluciones })); } catch (e) {} }
+    guardar() { try { localStorage.setItem('core403m_v14', JSON.stringify({ consultas: this.consultas, temas: this.temas, evoluciones: this.evoluciones, proveedorStats: this.proveedorStats || {}, pesos: this.pesos || {} })); } catch (e) {} }
     cargar() {
         try {
-            const d = JSON.parse(localStorage.getItem('core403m_v13') || '{}');
+            const d = JSON.parse(localStorage.getItem('core403m_v14') || '{}');
             this.consultas = d.consultas || 0;
             this.temas = d.temas || {};
             this.evoluciones = d.evoluciones || 0;
+            this.proveedorStats = d.proveedorStats || {};
+            this.pesos = d.pesos || {};
             document.getElementById('coreConsultas').textContent = this.consultas;
             document.getElementById('coreTemas').textContent = Object.keys(this.temas).length;
             document.getElementById('coreEvoluciones').textContent = this.evoluciones;
@@ -732,6 +744,7 @@ const IA_PROVEEDORES = [
     { nombre: 'OpenRouter', url: 'https://openrouter.ai/api/v1/chat/completions', key: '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', modelos: ['mistralai/mistral-7b-instruct:free', 'meta-llama/llama-3.1-8b-instruct:free', 'google/gemma-2-9b-it:free', 'qwen/qwen-2.5-7b-instruct:free', 'microsoft/phi-3-mini-128k-instruct:free'], color: '#10b981', extraHeaders: { 'HTTP-Referer': 'https://diario-ecuador-hoy.local', 'X-Title': 'Diario Ecuador Hoy' } },
     { nombre: 'Pollinations', url: 'https://text.pollinations.ai/openai/chat/completions', key: 'unused', modelos: ['openai'], color: '#8B5CF6' }
 ];
+window.IA_PROVEEDORES = IA_PROVEEDORES;
 
 const TIMEOUT_IA = 25000;
 const TIMEOUT_API_NEWS = 15000;
@@ -768,11 +781,13 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
                     }
                     const resp = await fetchConTimeout(url, { method: 'POST', headers, body: JSON.stringify(body) }, TIMEOUT_IA);
                     const dur = ((Date.now() - t0) / 1000).toFixed(1);
-                    if ([401, 403, 429].includes(resp.status)) { Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
-                    if (!resp.ok) { Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
+                    const _durMs = Date.now() - t0;
+                    if ([401, 403, 429].includes(resp.status)) { core403M.registrarResultadoIA(prov.nombre, false, _durMs); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
+                    if (!resp.ok) { core403M.registrarResultadoIA(prov.nombre, false, Date.now()-t0); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
                     const data = await resp.json();
                     let texto = prov.tipo === 'google' ? (data.candidates?.[0]?.content?.parts?.[0]?.text || '') : (data.choices?.[0]?.message?.content || '');
-                    if (texto.length < 50) { Diagnostico.log(`❌ ${prov.nombre}/${modelo}: respuesta corta`, 'warn'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
+                    if (texto.length < 50) { core403M.registrarResultadoIA(prov.nombre, false, Date.now()-t0); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: respuesta corta`, 'warn'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
+                    core403M.registrarResultadoIA(prov.nombre, true, Date.now()-t0);
                     Diagnostico.log(`✅ ${prov.nombre}/${modelo}: ${texto.length} chars en ${dur}s`, 'ok');
                     iaOkCount++;
                     return { texto, proveedor: prov.nombre, modelo };
@@ -1484,6 +1499,8 @@ window.onclick = e => { if (e.target === document.getElementById('newsModal')) d
     Diagnostico.log(`⏱️ Timeout global: ${TIMEOUT_TOTAL_ANALISIS/1000}s · Timeout IA: ${TIMEOUT_IA/1000}s`, 'info');
     
     await rustWASM.cargar();
+    window.evolucionReal = new EvolucionReal(core403M);
+    setTimeout(() => evolucionReal.cargarEstado(), 1500);
     await agentReach.buscar('Ecuador');
     
     setTimeout(() => {
@@ -1491,5 +1508,35 @@ window.onclick = e => { if (e.target === document.getElementById('newsModal')) d
     }, 500);
 })();
 </script>
+
+<div id="ghTokenPanel" style="margin:10px 0;padding:10px;border:2px solid #24292E;border-radius:12px;background:#f6f8fa;font-size:0.72rem;">
+  <div style="font-weight:800;color:#24292E;margin-bottom:6px;">🔐 GitHub Token (para autoevolución real)</div>
+  <div id="ghTokenStatus" style="color:#f59e0b;margin-bottom:6px;">⚠️ Sin token — la evolución solo se guarda local</div>
+  <input id="ghTokenInput" type="password" placeholder="ghp_..." style="width:70%;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:0.7rem;">
+  <button id="ghTokenSave" style="padding:4px 12px;border-radius:6px;border:none;background:#24292E;color:#fff;font-weight:700;cursor:pointer;">Guardar</button>
+  <button id="ghTokenClear" style="padding:4px 12px;border-radius:6px;border:none;background:#ef4444;color:#fff;font-weight:700;cursor:pointer;">Borrar</button>
+  <div style="color:#666;margin-top:6px;font-size:0.62rem;">
+    El token se guarda solo en este navegador. Necesita permiso <b>Contents: Read and write</b> sobre este repo.
+  </div>
+</div>
+<script>
+function actualizarUI() {
+    const status = document.getElementById('ghTokenStatus');
+    if (!status || !window.ghWriter) return;
+    if (ghWriter.tieneToken()) { status.textContent = '✅ Token configurado — evolución real activa'; status.style.color = '#10b981'; }
+    else { status.textContent = '⚠️ Sin token — la evolución solo se guarda local'; status.style.color = '#f59e0b'; }
+}
+document.getElementById('ghTokenSave')?.addEventListener('click', () => {
+    const v = document.getElementById('ghTokenInput').value.trim();
+    if (!v || (!v.startsWith('ghp_') && !v.startsWith('github_pat_'))) { alert('Formato de token inválido'); return; }
+    ghWriter.setToken(v); document.getElementById('ghTokenInput').value = ''; actualizarUI();
+    Diagnostico.log('🔐 Token GitHub guardado en localStorage', 'ok');
+});
+document.getElementById('ghTokenClear')?.addEventListener('click', () => {
+    ghWriter.clearToken(); actualizarUI(); Diagnostico.log('🔐 Token GitHub borrado', 'warn');
+});
+actualizarUI();
+</script>
+
 </body>
 </html>
