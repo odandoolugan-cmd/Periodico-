@@ -32,7 +32,7 @@ class GitHubWriter {
             const texto = decodeURIComponent(escape(atob(b64)));
             return { content: texto, sha: d.sha };
         } catch (e) {
-            if (window.Diagnostico) Diagnostico.log(`GitHub leer ${path}: ${e.message}`, 'warn');
+            console.log(`GitHub leer ${path}: ${e.message}`, 'warn');
             return null;
         }
     }
@@ -53,11 +53,11 @@ class GitHubWriter {
             });
             if (r.ok) {
                 const data = await r.json();
-                if (window.Diagnostico) Diagnostico.log(`✅ Escrito ${path} en GitHub (sha ${data.content.sha.substring(0,7)})`, 'ok');
+                console.log(`✅ Escrito ${path} en GitHub (sha ${data.content.sha.substring(0,7)})`, 'ok');
                 return data;
             }
             if (r.status === 409 && i < reintentos - 1) {
-                if (window.Diagnostico) Diagnostico.log(`Conflicto sha, reintento ${i+1}/${reintentos}`, 'warn');
+                console.log(`Conflicto sha, reintento ${i+1}/${reintentos}`, 'warn');
                 await new Promise(res => setTimeout(res, 1000 * (i + 1)));
                 continue;
             }
