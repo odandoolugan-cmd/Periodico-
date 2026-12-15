@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generacion": 1,
-  "ultima_evolucion": "2026-12-15T22:45:47.312Z",
+  "generacion": 4,
+  "ultima_evolucion": "2026-12-15T22:46:47.314Z",
   "proveedor_stats": {
     "Orca Router": {
       "ok": 0,
@@ -52,6 +52,42 @@
     {
       "gen": 1,
       "ts": "2026-12-15T22:45:47.312Z",
+      "pesos": {
+        "Orca Router": 0.294,
+        "OpenRouter": 0.283,
+        "Mistral AI": 0.29,
+        "Cerebras": 0.291,
+        "Google": 0.287,
+        "Pollinations": 0.269
+      }
+    },
+    {
+      "gen": 2,
+      "ts": "2026-12-15T22:46:03.315Z",
+      "pesos": {
+        "Orca Router": 0.294,
+        "OpenRouter": 0.283,
+        "Mistral AI": 0.29,
+        "Cerebras": 0.291,
+        "Google": 0.287,
+        "Pollinations": 0.269
+      }
+    },
+    {
+      "gen": 3,
+      "ts": "2026-12-15T22:46:07.598Z",
+      "pesos": {
+        "Orca Router": 0.294,
+        "OpenRouter": 0.283,
+        "Mistral AI": 0.29,
+        "Cerebras": 0.291,
+        "Google": 0.287,
+        "Pollinations": 0.269
+      }
+    },
+    {
+      "gen": 4,
+      "ts": "2026-12-15T22:46:47.314Z",
       "pesos": {
         "Orca Router": 0.294,
         "OpenRouter": 0.283,
