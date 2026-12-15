@@ -10,13 +10,13 @@ class EvolucionReal {
             const remoto = await ghWriter.leer(ghWriter.pathEstado);
             if (remoto) {
                 try { estado = JSON.parse(remoto.content);
-                      Diagnostico.log(`🧬 Estado remoto cargado (gen ${estado.generacion})`, 'ok'); }
-                catch(e) { Diagnostico.log('Estado remoto corrupto, ignorando', 'warn'); }
+                      console.log(`🧬 Estado remoto cargado (gen ${estado.generacion})`, 'ok'); }
+                catch(e) { console.log('Estado remoto corrupto, ignorando', 'warn'); }
             }
         }
         if (!estado) {
             try { estado = JSON.parse(localStorage.getItem('evolution_state') || 'null'); } catch(e) {}
-            if (estado) Diagnostico.log('🧬 Estado local cargado', 'info');
+            if (estado) console.log('🧬 Estado local cargado', 'info');
         }
         if (!estado) estado = { version: 1, generacion: 0, ultima_evolucion: null, proveedor_stats: {}, pesos: {}, historial: [] };
         this.state = estado;
@@ -33,7 +33,7 @@ class EvolucionReal {
         const elCache = document.getElementById('coreCache'); if (elCache) elCache.textContent = Object.keys(s.pesos || {}).length;
         if (typeof IA_PROVEEDORES !== 'undefined' && Object.keys(s.pesos).length) {
             IA_PROVEEDORES.sort((a, b) => (s.pesos[b.nombre] || 0.5) - (s.pesos[a.nombre] || 0.5));
-            Diagnostico.log('🧬 Proveedores IA reordenados según pesos evolucionados', 'ok');
+            console.log('🧬 Proveedores IA reordenados según pesos evolucionados', 'ok');
         }
     }
     async evolucionar() {
@@ -55,10 +55,10 @@ class EvolucionReal {
             try {
                 await ghWriter.escribir(ghWriter.pathEstado, JSON.stringify(s, null, 2),
                     `🧬 Autoevolución gen ${s.generacion}: pesos actualizados`);
-                Diagnostico.log(`🧬 Gen ${s.generacion} escrita en GitHub`, 'ok');
-            } catch (e) { Diagnostico.log(`❌ No se pudo escribir en GitHub: ${e.message}`, 'error'); }
+                console.log(`🧬 Gen ${s.generacion} escrita en GitHub`, 'ok');
+            } catch (e) { console.log(`❌ No se pudo escribir en GitHub: ${e.message}`, 'error'); }
         } else {
-            Diagnostico.log('⚠️ Sin token: evolución solo local', 'warn');
+            console.log('⚠️ Sin token: evolución solo local', 'warn');
         }
         this.aplicarEstado();
         return s;
