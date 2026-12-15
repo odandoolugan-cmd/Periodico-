@@ -1,8 +1,65 @@
 {
   "version": 1,
-  "generacion": 0,
-  "ultima_evolucion": null,
-  "proveedor_stats": {},
-  "pesos": {},
-  "historial": []
+  "generacion": 1,
+  "ultima_evolucion": "2026-12-15T22:45:47.312Z",
+  "proveedor_stats": {
+    "Orca Router": {
+      "ok": 0,
+      "fail": 3,
+      "latenciaTotal": 1697,
+      "llamadas": 3
+    },
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 5,
+      "latenciaTotal": 8645,
+      "llamadas": 5
+    },
+    "Mistral AI": {
+      "ok": 0,
+      "fail": 4,
+      "latenciaTotal": 4083,
+      "llamadas": 4
+    },
+    "Cerebras": {
+      "ok": 0,
+      "fail": 3,
+      "latenciaTotal": 2771,
+      "llamadas": 3
+    },
+    "Google": {
+      "ok": 0,
+      "fail": 2,
+      "latenciaTotal": 2654,
+      "llamadas": 2
+    },
+    "Pollinations": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 3061,
+      "llamadas": 1
+    }
+  },
+  "pesos": {
+    "Orca Router": 0.294,
+    "OpenRouter": 0.283,
+    "Mistral AI": 0.29,
+    "Cerebras": 0.291,
+    "Google": 0.287,
+    "Pollinations": 0.269
+  },
+  "historial": [
+    {
+      "gen": 1,
+      "ts": "2026-12-15T22:45:47.312Z",
+      "pesos": {
+        "Orca Router": 0.294,
+        "OpenRouter": 0.283,
+        "Mistral AI": 0.29,
+        "Cerebras": 0.291,
+        "Google": 0.287,
+        "Pollinations": 0.269
+      }
+    }
+  ]
 }
