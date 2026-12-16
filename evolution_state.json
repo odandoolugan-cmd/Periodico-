@@ -1,1 +1,13 @@
-{"version":1,"generacion":6,"proveedor_stats":{},"pesos":{},"historial":[]}
+{
+  "version": 1,
+  "generacion": 7,
+  "proveedor_stats": {},
+  "pesos": {},
+  "historial": [
+    {
+      "gen": 7,
+      "ts": "2026-12-16T01:46:02.634Z"
+    }
+  ],
+  "ultima_evolucion": "2026-12-16T01:46:02.634Z"
+}
