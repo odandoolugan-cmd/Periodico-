@@ -1,8 +1,17 @@
 {
   "version": 1,
-  "generacion": 11,
-  "proveedor_stats": {},
-  "pesos": {},
+  "generacion": 10,
+  "proveedor_stats": {
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 222,
+      "llamadas": 1
+    }
+  },
+  "pesos": {
+    "OpenRouter": 0.298
+  },
   "historial": [
     {
       "gen": 7,
@@ -19,11 +28,7 @@
     {
       "gen": 10,
       "ts": "2026-12-16T18:39:13.080Z"
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-16T19:27:50.298Z"
     }
   ],
-  "ultima_evolucion": "2026-12-16T19:27:50.298Z"
+  "ultima_evolucion": "2026-12-16T18:39:13.080Z"
 }
