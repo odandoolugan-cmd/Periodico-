@@ -783,12 +783,12 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
                     const resp = await fetchConTimeout(url, { method: 'POST', headers, body: JSON.stringify(body) }, TIMEOUT_IA);
                     const dur = ((Date.now() - t0) / 1000).toFixed(1);
                     const _durMs = Date.now() - t0;
-                    if ([401, 403, 429].includes(resp.status)) { core403M.registrarResultadoIA(prov.nombre, false, _durMs); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
-                    if (!resp.ok) { core403M.registrarResultadoIA(prov.nombre, false, Date.now()-t0); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
+                    if ([401, 403, 429].includes(resp.status)) { core403M.registrarResultadoIA(prov.nombre, false, _durMs); if (window.EvoGlobal) EvoGlobal.registrarExito(prov.nombre, false, _durMs); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
+                    if (!resp.ok) { core403M.registrarResultadoIA(prov.nombre, false, Date.now()-t0); if (window.EvoGlobal) EvoGlobal.registrarExito(prov.nombre, false, Date.now()-t0); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: HTTP ${resp.status}`, 'error'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
                     const data = await resp.json();
                     let texto = prov.tipo === 'google' ? (data.candidates?.[0]?.content?.parts?.[0]?.text || '') : (data.choices?.[0]?.message?.content || '');
                     if (texto.length < 50) { core403M.registrarResultadoIA(prov.nombre, false, Date.now()-t0); Diagnostico.log(`❌ ${prov.nombre}/${modelo}: respuesta corta`, 'warn'); iaFailsCount++; throw new Error(`${prov.nombre}/${modelo}`); }
-                    core403M.registrarResultadoIA(prov.nombre, true, Date.now()-t0);
+                    core403M.registrarResultadoIA(prov.nombre, true, Date.now()-t0); if (window.EvoGlobal) EvoGlobal.registrarExito(prov.nombre, true, Date.now()-t0);
                     Diagnostico.log(`✅ ${prov.nombre}/${modelo}: ${texto.length} chars en ${dur}s`, 'ok');
                     iaOkCount++;
                     return { texto, proveedor: prov.nombre, modelo };
