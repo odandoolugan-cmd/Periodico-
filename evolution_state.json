@@ -2,15 +2,15 @@
   "version": 1,
   "generacion": 10,
   "proveedor_stats": {
-    "OpenRouter": {
+    "Pollinations": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 2399,
+      "latenciaTotal": 4577,
       "llamadas": 1
     }
   },
   "pesos": {
-    "OpenRouter": 0.276
+    "Pollinations": 0.254
   },
   "historial": [
     {
