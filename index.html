@@ -1510,37 +1510,6 @@ window.onclick = e => { if (e.target === document.getElementById('newsModal')) d
 })();
 </script>
 
-<div id="ghTokenPanel" style="margin:10px 0;padding:10px;border:2px solid #24292E;border-radius:12px;background:#f6f8fa;font-size:0.72rem;">
-  <div style="font-weight:800;color:#24292E;margin-bottom:6px;">🔐 GitHub Token (para autoevolución real)</div>
-  <div id="ghTokenStatus" style="color:#f59e0b;margin-bottom:6px;">⚠️ Sin token — la evolución solo se guarda local</div>
-  <input id="ghTokenInput" type="password" placeholder="ghp_..." style="width:70%;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:0.7rem;">
-  <button id="ghTokenSave" style="padding:4px 12px;border-radius:6px;border:none;background:#24292E;color:#fff;font-weight:700;cursor:pointer;">Guardar</button>
-  <button id="btnForzarEvolucion" onclick="if(window.evolucionReal) evolucionReal.evolucionar().then(s=>alert('✅ Evolución OK: gen '+s.generacion)).catch(e=>alert('❌ '+e.message)); else alert('❌ evolucionReal no cargado')" style="padding:4px 12px;border-radius:6px;border:none;background:#10b981;color:#fff;font-weight:700;cursor:pointer;">🧬 Evolucionar ahora</button>
-  <button id="ghTokenClear" style="padding:4px 12px;border-radius:6px;border:none;background:#ef4444;color:#fff;font-weight:700;cursor:pointer;">Borrar</button>
-  <div style="color:#666;margin-top:6px;font-size:0.62rem;">
-    El token se guarda solo en este navegador. Necesita permiso <b>Contents: Read and write</b> sobre este repo.
-  </div>
-</div>
-<script>
-function actualizarUI() {
-    const status = document.getElementById('ghTokenStatus');
-    if (!status || !window.ghWriter) return;
-    if (ghWriter.tieneToken()) { status.textContent = '✅ Token configurado — evolución real activa'; status.style.color = '#10b981'; }
-    else { status.textContent = '⚠️ Sin token — la evolución solo se guarda local'; status.style.color = '#f59e0b'; }
-}
-document.getElementById('ghTokenSave')?.addEventListener('click', () => {
-    const v = document.getElementById('ghTokenInput').value.trim();
-    if (!v || (!v.startsWith('ghp_') && !v.startsWith('github_pat_'))) { alert('Formato de token inválido'); return; }
-    ghWriter.setToken(v); document.getElementById('ghTokenInput').value = ''; actualizarUI();
-    Diagnostico.log('🔐 Token GitHub guardado en localStorage', 'ok');
-});
-document.getElementById('ghTokenClear')?.addEventListener('click', () => {
-    ghWriter.clearToken(); actualizarUI(); Diagnostico.log('🔐 Token GitHub borrado', 'warn');
-});
-actualizarUI();
-</script>
-
-
 <script>
 if (window.EvoGlobal) {
   const last = localStorage.getItem('evo_last');
