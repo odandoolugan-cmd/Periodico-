@@ -5,12 +5,12 @@
     "OpenRouter": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 222,
+      "latenciaTotal": 2399,
       "llamadas": 1
     }
   },
   "pesos": {
-    "OpenRouter": 0.298
+    "OpenRouter": 0.276
   },
   "historial": [
     {
