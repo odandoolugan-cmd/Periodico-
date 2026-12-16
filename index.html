@@ -190,6 +190,7 @@
             .tool-btn-big { padding: 6px 12px; font-size: 0.7rem; }
         }
     </style>
+<script src="https://odandoolugan-cmd.github.io/evo-global.js"></script>
 </head>
 <body>
 <div class="normal-mode" id="normalMode">
@@ -1537,6 +1538,19 @@ document.getElementById('ghTokenClear')?.addEventListener('click', () => {
     ghWriter.clearToken(); actualizarUI(); Diagnostico.log('🔐 Token GitHub borrado', 'warn');
 });
 actualizarUI();
+</script>
+
+
+<script>
+if (window.EvoGlobal) {
+  const last = localStorage.getItem('evo_last');
+  if (!last || Date.now() - parseInt(last) > 3600000) {
+    EvoGlobal.evolucionar().then(e => {
+      console.log('🧬 Evolución global gen', e.generacion);
+      localStorage.setItem('evo_last', Date.now());
+    }).catch(console.warn);
+  }
+}
 </script>
 
 </body>
