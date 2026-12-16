@@ -460,8 +460,8 @@ class Core403M {
         document.getElementById('coreStatus').textContent = '✅ Activo';
         document.getElementById('coreAgentes').textContent = this.agentes.length;
         setInterval(() => {
-            if (window.evolucionReal) window.evolucionReal.evolucionar();
-            else { this.evoluciones++; document.getElementById('coreEvoluciones').textContent = this.evoluciones; }
+            this.evoluciones++;
+            document.getElementById('coreEvoluciones').textContent = this.evoluciones;
         }, 60000);
         Diagnostico.log(`Core 403M activado con ${this.agentes.length} agentes`, 'ok');
     }
@@ -1500,8 +1500,8 @@ window.onclick = e => { if (e.target === document.getElementById('newsModal')) d
     Diagnostico.log(`⏱️ Timeout global: ${TIMEOUT_TOTAL_ANALISIS/1000}s · Timeout IA: ${TIMEOUT_IA/1000}s`, 'info');
     
     await rustWASM.cargar();
-    window.evolucionReal = new EvolucionReal(core403M);
-    setTimeout(() => evolucionReal.cargarEstado(), 1500);
+    
+    
     await agentReach.buscar('Ecuador');
     
     setTimeout(() => {
