@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 8,
+  "generacion": 9,
   "proveedor_stats": {},
   "pesos": {},
   "historial": [
@@ -11,7 +11,11 @@
     {
       "gen": 8,
       "ts": "2026-12-16T17:36:08.357Z"
+    },
+    {
+      "gen": 9,
+      "ts": "2026-12-16T17:52:49.274Z"
     }
   ],
-  "ultima_evolucion": "2026-12-16T17:36:08.357Z"
+  "ultima_evolucion": "2026-12-16T17:52:49.274Z"
 }
