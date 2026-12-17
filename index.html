@@ -271,6 +271,7 @@
         <button class="tool-btn-big core" id="btnCoreBig">🧬 Core 403M</button>
         <button class="tool-btn-big agent" id="btnAgentBig">🔌 Agent-Reach</button>
         <button class="tool-btn-big fallback" id="btnFallbackBig">🧠 Fallback IA</button>
+        <button class="tool-btn-big" id="btnConciencia" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#a7f3d0;border-color:#10b981;">🧠 Conciencia</button>
     </div>
 
     <div class="diagnostico-panel collapsed" id="diagPanel">
@@ -1668,6 +1669,16 @@ if (window.EvoGlobal) {
   }
 })();
 </script>
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btnConciencia');
+  if (btn) btn.onclick = async () => {
+    if (!window.EvoGlobal || !EvoGlobal.consciencia) { alert('EvoGlobal aún no cargó'); return; }
+    const c = await EvoGlobal.consciencia();
+    mostrarModal('🧠 Conciencia del sistema', JSON.stringify(c, null, 2));
+  };
+});
 
 </body>
 </html>
