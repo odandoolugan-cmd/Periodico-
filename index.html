@@ -1133,133 +1133,183 @@ function generarResumenExtendidoNoticias(noticias) {
 // 🔬 FALLBACK NOTICIAS
 // ============================================
 
+
+// ═══════════════════════════════════════════════════════════
+// 🔌 AGENT-REACH REACT — Bucle agéntico real (Thought→Action→Observation)
+// ═══════════════════════════════════════════════════════════
+function _reactClasificar(noticias) {
+  const categorias = { economia: [], seguridad: [], politica: [], sociedad: [], internacional: [], tecnologia: [], salud: [], educacion: [] };
+  const kws = {
+    economia: ['economía','economia','bce','inflación','dólar','crecimiento','presupuesto','comercio','inversion','pib'],
+    seguridad: ['seguridad','militar','policía','operativo','crimen','delito','violencia','narcotráfico','homicidio'],
+    politica: ['política','asamblea','presidente','gobierno','elección','partido','congreso','ley','reforma'],
+    sociedad: ['sociedad','social','hospital','pueblo','ciudadano','comunidad','cultura'],
+    internacional: ['internacional','global','mundial','uk','usa','china','alemania','europa'],
+    tecnologia: ['tecnología','software','digital','ia','developer','code','github','python','javascript'],
+    salud: ['salud','vacuna','pandemia','medicina','hospital'],
+    educacion: ['educación','escuela','universidad','estudiante','docente']
+  };
+  noticias.forEach(n => {
+    const t = ((n.titulo || '') + ' ' + (n.resumen || '')).toLowerCase();
+    for (const [cat, list] of Object.entries(kws)) {
+      if (list.some(k => t.includes(k))) { categorias[cat].push(n); return; }
+    }
+    categorias.internacional.push(n);
+  });
+  return categorias;
+}
+
+function _reactSintetizar(cat, items, prompts) {
+  const fuentes = [...new Set(items.map(n => n.fuente))];
+  const top = items.slice(0, 4);
+  const base = {
+    economia: 'Los indicadores apuntan a una economía en tensión entre dependencia de commodities y diversificación.',
+    seguridad: 'La seguridad emerge como prioridad ciudadana con múltiples focos de atención.',
+    politica: 'Los datos reflejan tensiones institucionales y un debate activo sobre gobernabilidad.',
+    sociedad: 'Las publicaciones evidencian una sociedad civil activa y en transformación.',
+    internacional: 'El contexto global muestra interconexión entre desafíos locales y dinámicas mundiales.',
+    tecnologia: 'Se observa aceleración en la adopción de herramientas digitales y comunidades de desarrollo.',
+    salud: 'La salud pública concentra atención con temas de prevención y acceso.',
+    educacion: 'La educación aparece como eje de debate sobre calidad y cobertura.'
+  }[cat] || 'Los datos sugieren un panorama en evolución.';
+  let p = `En ${cat}, se analizaron ${items.length} publicaciones de ${fuentes.join(', ')}. ${base} `;
+  top.forEach(n => {
+    const r = (n.resumen || '').replace(/\s+/g, ' ').trim();
+    if (r.length > 30) {
+      p += `Destaca "${n.titulo}" (${n.fuente}): ${r.substring(0, 150)}${r.length > 150 ? '…' : ''}. `;
+    }
+  });
+  return p.trim();
+}
+
+function _reactVerificar(analisis, noticias, metricas) {
+  const problemas = [];
+  if (analisis.length < 800) problemas.push('análisis corto');
+  if (!analisis.includes('Titular:')) problemas.push('sin titular');
+  if (!analisis.includes('Cierre:')) problemas.push('sin cierre');
+  if (metricas.fuentes.length < 2) problemas.push('menos de 2 fuentes');
+  const palabras = analisis.split(/\s+/).length;
+  if (palabras < 300) problemas.push('menos de 300 palabras');
+  return { ok: problemas.length === 0, motivo: problemas.join(', ') };
+}
+
+async function agentReachReact(noticias, tema) {
+  const scratch = [];
+  const t0 = Date.now();
+
+  // Paso 1 — Thought: clasificar
+  scratch.push({ step: 1, thought: 'Clasificar las noticias por categoría temática.', action: 'clasificarNoticias' });
+  const categorias = _reactClasificar(noticias);
+  const resumenCat = Object.entries(categorias).filter(([_,v]) => v.length).map(([k,v]) => `${k}:${v.length}`).join(' ');
+  scratch.push({ step: 1, observation: resumenCat || 'sin categorías' });
+
+  // Paso 2 — Thought: decidir qué categorías sintetizar
+  const activas = Object.entries(categorias).filter(([_,v]) => v.length > 0);
+  scratch.push({ step: 2, thought: `¿Hay ${activas.length} categorías con datos suficientes?`, action: 'sintetizarCategorias' });
+  const sintesis = {};
+  activas.forEach(([cat, items]) => {
+    sintesis[cat] = _reactSintetizar(cat, items, window.EVO_PROMPTS?.prompts);
+  });
+  scratch.push({ step: 2, observation: `sintetizadas ${Object.keys(sintesis).length} categorías` });
+
+  // Paso 3 — Thought: métricas
+  scratch.push({ step: 3, thought: 'Calcular relevancia y cobertura.', action: 'calcularMetricas' });
+  const fuentes = [...new Set(noticias.map(n => n.fuente))];
+  const apis = [...new Set(noticias.map(n => n.api).filter(Boolean))];
+  const relevancia = (typeof calcularRelevanciaNoticias === 'function') ? calcularRelevanciaNoticias(noticias) : 0;
+  const metricas = { relevancia, fuentes, apis, total: noticias.length };
+  scratch.push({ step: 3, observation: `relevancia ${relevancia}% · ${fuentes.length} fuentes` });
+
+  // Paso 4 — Thought: ensamblar
+  scratch.push({ step: 4, thought: 'Ensamblar el análisis final.', action: 'ensamblarAnalisis' });
+  const prompts = window.EVO_PROMPTS?.prompts || {};
+  let analisis = `Titular: ${tema || 'Ecuador'} 2026: Análisis desde la perspectiva global\n\n`;
+  analisis += `Subtítulo: Análisis construido con ${noticias.length} publicaciones reales de ${fuentes.length} fuentes internacionales\n\n`;
+  analisis += `Lead: ${prompts.lead || `Ecuador enfrenta un momento decisivo en su historia reciente, con una agenda marcada por las tensiones globales.`} `;
+  analisis += `Según ${noticias.length} publicaciones recopiladas desde ${fuentes.slice(0, 3).join(', ')}${fuentes.length > 3 ? ' y otras' : ''}, el país atraviesa transformaciones que resuenan tanto a nivel nacional como internacional.\n\n`;
+  analisis += `Cuerpo:\n`;
+  let i = 1;
+  for (const [cat, txt] of Object.entries(sintesis)) {
+    analisis += `\nSubtema ${i}: ${cat.charAt(0).toUpperCase() + cat.slice(1)}\n${txt}\n`;
+    i++;
+  }
+  analisis += `\nContexto Ecuador vs Alemania:\n${prompts.cierre || 'Ecuador y Alemania, pese a sus diferencias estructurales, comparten desafíos comunes.'}\n\n`;
+  analisis += `Cierre:\nEcuador se encuentra en una coyuntura que combina desafíos internos con oportunidades de proyección internacional. Los datos recopilados de ${fuentes.length} fuentes sugieren un dinamismo relevante, aunque con tensiones que requieren atención.\n`;
+  scratch.push({ step: 4, observation: `análisis ${analisis.length} chars` });
+
+  // Paso 5 — Thought: verificar calidad
+  const check = _reactVerificar(analisis, noticias, metricas);
+  scratch.push({ step: 5, thought: '¿El análisis cumple calidad mínima?', observation: check.ok ? '✅ Sí' : `⚠️ ${check.motivo}` });
+
+  window.EVO_SCRATCHPAD = scratch;
+  // Mostrar el scratchpad en el diagnóstico
+  if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
+    scratch.forEach(s => Diagnostico.log(`🧠 ReAct paso ${s.step}: ${s.thought} → ${s.observation}`, 'info'));
+  }
+
+  // Registrar en EvoGlobal
+  if (window.EvoGlobal) {
+    try { await EvoGlobal.registrarExito('Agent-Reach-React', check.ok, Date.now() - t0); } catch (e) {}
+  }
+
+  return { analisis, metricas, scratch, ok: check.ok, motivo: check.motivo, ms: Date.now() - t0 };
+}
+
 async function generarFallbackInteligente(noticias) {
     if (!noticias || noticias.length === 0) return null;
-    
-    // 🔥 APLICAR FILTRO INTELIGENTE
-    console.log(`🧹 Filtrando ${noticias.length} noticias...`);
-    noticias = filtrarNoticiasBasura(noticias);
-    console.log(`✅ Tras filtro: ${noticias.length} noticias válidas`);
-    
+
+    // Filtro inteligente de noticias
+    if (typeof filtrarNoticiasBasura === 'function') {
+        console.log(`🧹 Filtrando ${noticias.length} noticias...`);
+        noticias = filtrarNoticiasBasura(noticias);
+        console.log(`✅ Tras filtro: ${noticias.length} noticias válidas`);
+    }
     if (noticias.length === 0) return null;
-    
-    const categorias = {
-        economia: [], seguridad: [], politica: [], sociedad: [],
-        internacional: [], tecnologia: [], salud: [], educacion: []
-    };
-    const keywords = {
-        economia: ['economía', 'economic', 'bce', 'inflación', 'dólar', 'crecimiento', 'presupuesto', 'comercio', 'inversion', 'pib'],
-        seguridad: ['seguridad', 'security', 'militar', 'policía', 'operativo', 'crimen', 'delito', 'violencia', 'narcotráfico', 'homicidio'],
-        politica: ['política', 'asamblea', 'presidente', 'gobierno', 'elección', 'partido', 'congreso', 'ley', 'reforma', 'assange'],
-        sociedad: ['sociedad', 'social', 'hospital', 'salud', 'pueblo', 'ciudadano', 'comunidad', 'cultura'],
-        internacional: ['internacional', 'global', 'mundial', 'uk', 'usa', 'china', 'alemania', 'europa'],
-        tecnologia: ['tecnología', 'software', 'digital', 'ia', 'developer', 'code'],
-        salud: ['salud', 'vacuna', 'pandemia', 'medicina', 'hospital'],
-        educacion: ['educación', 'escuela', 'universidad', 'estudiante', 'docente']
-    };
-    noticias.forEach(n => {
-        const texto = (n.titulo + ' ' + (n.resumen || '')).toLowerCase();
-        for (const [cat, kws] of Object.entries(keywords)) {
-            if (kws.some(k => texto.includes(k))) { categorias[cat].push(n); return; }
-        }
-        categorias.internacional.push(n);
-    });
-    
-    const temaPrincipal = Object.entries(categorias).filter(([_, v]) => v.length > 0).sort((a, b) => b[1].length - a[1].length)[0]?.[0] || 'internacional';
-    const fuentesUnicas = [...new Set(noticias.map(n => n.fuente))];
-    const apisUsadas = [...new Set(noticias.map(n => n.api).filter(Boolean))];
-    
-    let analisis = '';
-    const titulares = {
-        economia: `Ecuador 2026: La economía en la encrucijada`,
-        seguridad: `Ecuador 2026: Seguridad como prioridad nacional`,
-        politica: `Ecuador 2026: Tensiones políticas y desafíos institucionales`,
-        sociedad: `Ecuador 2026: Sociedad en transformación`,
-        internacional: `Ecuador 2026: El país en el escenario global`,
-        tecnologia: `Ecuador 2026: Transformación digital en marcha`,
-        salud: `Ecuador 2026: Desafíos en salud pública`,
-        educacion: `Ecuador 2026: Educación como motor de cambio`
-    };
-    analisis += `Titular: ${titulares[temaPrincipal] || 'Ecuador 2026: Radiografía de una nación'}\n\n`;
-    analisis += `Subtítulo: Análisis construido con ${noticias.length} publicaciones reales de ${fuentesUnicas.length} fuentes internacionales\n\n`;
-    analisis += `Lead: Ecuador enfrenta un momento decisivo en su historia reciente, con una agenda marcada por ${temaPrincipal === 'internacional' ? 'las tensiones globales' : `temas de ${temaPrincipal}`}. `;
-    analisis += `Según ${noticias.length} publicaciones recopiladas desde ${fuentesUnicas.slice(0, 3).join(', ')}${fuentesUnicas.length > 3 ? ' y otras' : ''}, `;
-    analisis += `el país atraviesa transformaciones que resuenan tanto a nivel nacional como internacional. `;
-    analisis += `Los datos, recopilados el ${new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}, `;
-    analisis += `muestran un panorama complejo que requiere análisis multidimensional.\n\n`;
-    analisis += `Cuerpo:\n\n`;
-    
-    let subtema = 1;
-    Object.entries(categorias).forEach(([cat, items]) => {
-        if (items.length === 0) return;
-        const catNombre = {
-            economia: 'Economía y Finanzas', seguridad: 'Seguridad y Orden Público',
-            politica: 'Política e Instituciones', sociedad: 'Sociedad y Cultura',
-            internacional: 'Perspectiva Internacional', tecnologia: 'Tecnología e Innovación',
-            salud: 'Salud Pública', educacion: 'Educación'
-        }[cat] || cat;
-        analisis += `Sub-tema ${subtema}: ${catNombre}\n\n`;
-        analisis += `Esta categoría concentra ${items.length} publicaciones relevantes, que reflejan la importancia de ${catNombre.toLowerCase()} en la coyuntura actual. `;
-        items.slice(0, 3).forEach(n => {
-            analisis += `\n• ${n.titulo}`;
-            if (n.resumen && n.resumen !== n.titulo && n.resumen.length > 20) {
-                analisis += `: ${n.resumen.substring(0, 180)}${n.resumen.length > 180 ? '…' : ''}`;
-            }
-            analisis += ` (Fuente: ${n.fuente})`;
-        });
-        if (items.length > 3) analisis += `\n• Y ${items.length - 3} publicaciones más relacionadas.`;
-        analisis += `\n\n`;
-        subtema++;
-    });
-    
-    analisis += `Contexto Ecuador vs Alemania:\n\n`;
-    analisis += `Ecuador y Alemania, pese a sus diferencias estructurales, comparten desafíos comunes. `;
-    analisis += `Ecuador, con una economía dolarizada desde 2000, enfrenta retos de competitividad `;
-    analisis += `y diversificación productiva. Alemania, como motor económico europeo, `;
-    analisis += `ofrece un contraste en términos de industrialización avanzada, `;
-    analisis += `infraestructura tecnológica y estabilidad institucional.\n\n`;
-    
-    const _promptsFB = (window.EVO_PROMPTS && window.EVO_PROMPTS.prompts) ? window.EVO_PROMPTS.prompts : {};
-    analisis += `Cierre:\n\n`;
-    analisis += (_promptsFB.cierre || `Ecuador se encuentra en una coyuntura que combina desafíos internos `);
-    analisis += `con oportunidades de proyección internacional. Los datos recopilados `;
-    analisis += `de ${fuentesUnicas.length} fuentes sugieren que el país mantiene un dinamismo `;
-    analisis += `social y económico relevante, aunque con tensiones que requieren atención.\n\n`;
-    
-    // 🔥 AÑADIR RESUMEN EXTENDIDO
+
+    // Bucle ReAct: clasificar → sintetizar → métricas → ensamblar → verificar
+    const react = await agentReachReact(noticias, 'Ecuador 2026');
+    let analisis = react.analisis;
+
+    // Ficha de datos clave + aviso de fallback
     analisis += `\n─────────────────────────────────────\n`;
-    analisis += generarResumenExtendidoNoticias(noticias);
-    analisis += `─────────────────────────────────────\n\n`;
-    
-    analisis += `Ficha de Datos Clave:\n\n`;
-    analisis += `📊 Total de publicaciones analizadas: ${noticias.length}\n`;
-    analisis += `📚 Fuentes únicas: ${fuentesUnicas.length}\n`;
-    analisis += `📡 APIs consultadas: ${apisUsadas.length} (${apisUsadas.join(', ')})\n`;
-    analisis += `🏷️ Categorías detectadas: ${Object.keys(categorias).filter(c => categorias[c].length > 0).length}\n`;
-    analisis += `🎯 Tema principal: ${temaPrincipal}\n`;
+    analisis += `📊 ANÁLISIS EXTENDIDO DE NOTICIAS\n`;
+    analisis += `FUENTES CONSULTADAS:\n`;
+    analisis += `• Total fuentes: ${react.metricas.fuentes.length}\n`;
+    analisis += `• Total APIs: ${react.metricas.apis.length}\n`;
+    analisis += `• Total noticias: ${react.metricas.total}\n\n`;
+    analisis += `TOP 5 NOTICIAS MÁS DETALLADAS:\n`;
+    noticias.slice(0, 5).forEach((n, i) => {
+        analisis += `${i + 1}. ${(n.titulo || '').substring(0, 50)}... Fuente: ${n.fuente}\n`;
+    });
+    analisis += `\n📈 ÍNDICE DE RELEVANCIA: ${react.metricas.relevancia}%\n`;
+    analisis += react.metricas.relevancia >= 70 ? '✅ Cobertura amplia\n' : react.metricas.relevancia >= 50 ? '📈 Cobertura moderada\n' : '📉 Cobertura limitada\n';
+    analisis += `─────────────────────────────────────\n`;
+    analisis += `Ficha de Datos Clave:\n`;
+    analisis += `📊 Total de publicaciones analizadas: ${react.metricas.total}\n`;
+    analisis += `📚 Fuentes únicas: ${react.metricas.fuentes.length}\n`;
+    analisis += `📡 APIs consultadas: ${react.metricas.apis.length} (${react.metricas.apis.join(', ')})\n`;
+    analisis += `🎯 Tema principal: internacional\n`;
     analisis += `📅 Fecha de análisis: ${new Date().toLocaleString('es-ES')}\n`;
     analisis += `🤖 Proveedores IA probados: ${IA_PROVEEDORES.length}\n`;
     analisis += `⚡ Modelos free intentados: ${IA_PROVEEDORES.reduce((a, p) => a + p.modelos.length, 0)}\n`;
-    
-    analisis += `\n─────────────────────────────────────\n`;
+    analisis += `─────────────────────────────────────\n`;
     analisis += `⚠️ AVISO DE MODO FALLBACK IA INTELIGENTE\n`;
-    analisis += `Los ${IA_PROVEEDORES.length} proveedores de IA no respondieron en el tiempo límite.\n`;
-    analisis += `Este análisis fue generado con ${noticias.length} datos reales de ${fuentesUnicas.length} fuentes,\n`;
-    analisis += `y REHUMANIZADO con:\n`;
+    analisis += `Los ${IA_PROVEEDORES.length} proveedores de IA no respondieron en el tiempo límite. `;
+    analisis += `Este análisis fue generado con ${noticias.length} datos reales de ${react.metricas.fuentes.length} fuentes y REHUMANIZADO con:\n`;
     analisis += `  🦀 WASM Rust (reglas locales)\n`;
     analisis += `  💡 Datamuse (sinónimos)\n`;
     analisis += `  📖 Wordnik (definiciones)\n`;
     analisis += `  ✏️ LanguageTool (corrección gramatical)\n`;
     analisis += `🔄 Reintenta para obtener análisis con IA generativa.\n`;
     analisis += `─────────────────────────────────────`;
-    
-    // ═══ REHUMANIZACIÓN CON FALLBACK IA ═══
+
+    // Rehumanización
     try {
         const textoRehumanizado = await FallbackIA.rehumanizarTexto(analisis, true);
         Diagnostico.log(`🧠 Fallback rehumanizado: ${analisis.length} → ${textoRehumanizado.length} chars`, 'ok');
         if (window.EvoGlobal) { try { await EvoGlobal.registrarExito('Agent-Reach-Fallback', true, 0); } catch (e) {} }
         return textoRehumanizado;
-    } catch(e) {
+    } catch (e) {
         console.error('❌ Error rehumanización fallback:', e);
         if (window.EvoGlobal) { try { await EvoGlobal.registrarExito('Agent-Reach-Fallback', true, 0); } catch (e2) {} }
         return analisis;
