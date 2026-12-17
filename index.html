@@ -820,15 +820,17 @@ const agentReach = {
     stats: { github: 0, reddit: 0, wiki: 0, hackerNews: 0, gdelt: 0 },
     async buscar(t) {
         Diagnostico.log('Agent-Reach en paralelo (GitHub + Reddit + Wikipedia)…', 'info');
-        const [gh, rd, wk] = await Promise.allSettled([
-            fetchConTimeout(`https://api.github.com/search/repositories?q=${encodeURIComponent(t)}&per_page=5`, {}, 5000).then(r => r.json()).then(d => (d.items || []).map(i => ({ titulo: i.full_name, resumen: i.description || '', fuente: 'GitHub', api: 'GitHub', url: i.html_url }))).catch(() => []),
-            fetchConTimeout(`https://www.reddit.com/search.json?q=${encodeURIComponent(t)}&limit=5`, {}, 5000).then(r => r.json()).then(d => (d.data?.children || []).map(i => ({ titulo: i.data.title, resumen: i.data.selftext || '', fuente: 'Reddit', api: 'Reddit', url: 'https://reddit.com' + i.data.permalink }))).catch(() => []),
-            fetchConTimeout(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(t)}&format=json&origin=*&srlimit=5`, {}, 5000).then(r => r.json()).then(d => (d.query?.search || []).map(i => ({ titulo: i.title, resumen: i.snippet || '', fuente: 'Wikipedia', api: 'Wikipedia', url: 'https://es.wikipedia.org/wiki/' + encodeURIComponent(i.title) }))).catch(() => [])
+        const [gh, rd, wk, wkEN] = await Promise.allSettled([
+            fetchConTimeout(`https://api.github.com/search/repositories?q=${encodeURIComponent(t)}&per_page=5`, {}, 5000).then(r => r.json()).then(d => (d.items || []).map(i => ({ titulo: i.full_name, resumen: i.description || '', fuente: 'GitHub', api: 'GitHub', url: i.html_url, fecha: new Date(i.updated_at || Date.now()).toLocaleDateString('es-ES') }))).catch(() => []),
+            fetchConTimeout(`https://www.reddit.com/search.json?q=${encodeURIComponent(t)}&limit=5`, {}, 5000).then(r => r.json()).then(d => (d.data?.children || []).map(i => ({ titulo: i.data.title, resumen: i.data.selftext || '', fuente: 'Reddit', api: 'Reddit', url: 'https://reddit.com' + i.data.permalink, fecha: new Date((i.data.created_utc || 0) * 1000).toLocaleDateString('es-ES') }))).catch(() => []),
+            fetchConTimeout(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(t)}&format=json&origin=*&srlimit=5`, {}, 5000).then(r => r.json()).then(d => (d.query?.search || []).map(i => ({ titulo: i.title, resumen: i.snippet || '', fuente: 'Wikipedia', api: 'Wikipedia', url: 'https://es.wikipedia.org/wiki/' + encodeURIComponent(i.title), fecha: new Date(i.timestamp || Date.now()).toLocaleDateString('es-ES') }))).catch(() => []),
+            fetchConTimeout(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(t)}&format=json&origin=*&srlimit=5`, {}, 5000).then(r => r.json()).then(d => (d.query?.search || []).map(i => ({ titulo: i.title, resumen: i.snippet || '', fuente: 'Wikipedia EN', api: 'Wikipedia EN', url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(i.title), fecha: new Date(i.timestamp || Date.now()).toLocaleDateString('es-ES') }))).catch(() => [])
         ]);
-        const r = { github: gh.value || [], reddit: rd.value || [], wiki: wk.value || [] };
+        const r = { github: gh.value || [], reddit: rd.value || [], wiki: wk.value || [], wikiEN: wkEN.value || [] };
         this.stats.github += r.github.length;
         this.stats.reddit += r.reddit.length;
         this.stats.wiki += r.wiki.length;
+        this.stats.wikiEN = (this.stats.wikiEN || 0) + r.wikiEN.length;
         document.getElementById('arGitHub').textContent = this.stats.github;
         document.getElementById('arReddit').textContent = this.stats.reddit;
         document.getElementById('arWiki').textContent = this.stats.wiki;
@@ -855,7 +857,7 @@ const agentReach = {
         this.stats.hackerNews += r.hackerNews.length;
         this.stats.gdelt += r.gdelt.length;
         const ms = Date.now() - t0;
-        Diagnostico.log(`Agent-Reach AMPLIADO: G${r.github.length} R${r.reddit.length} W${r.wiki.length} HN${r.hackerNews.length} GD${r.gdelt.length} (${ms}ms)`, 'ok');
+        Diagnostico.log(`Agent-Reach AMPLIADO: G${r.github.length} R${r.reddit.length} W${r.wiki.length} WEN${(r.wikiEN||[]).length} HN${r.hackerNews.length} GD${r.gdelt.length} (${ms}ms)`, 'ok');
         // Registrar en EvoGlobal como proveedor de respaldo
         if (window.EvoGlobal) {
             try { await EvoGlobal.registrarExito('Agent-Reach', true, ms); } catch (e) {}
