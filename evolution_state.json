@@ -8,16 +8,16 @@
       "latenciaTotal": 4577,
       "llamadas": 1
     },
-    "Orca Router": {
+    "Mistral AI": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 484,
+      "latenciaTotal": 643,
       "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.254,
-    "Orca Router": 0.295
+    "Mistral AI": 0.294
   },
   "historial": [],
   "ultima_evolucion": "2026-12-16T18:39:13.080Z"
