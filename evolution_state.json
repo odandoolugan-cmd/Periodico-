@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 12,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -13,21 +13,24 @@
       "fail": 0,
       "latenciaTotal": 49558,
       "llamadas": 2
+    },
+    "Google": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 136,
+      "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
-    "Agent-Reach": 0.752
+    "Agent-Reach": 0.752,
+    "Google": 0.299
   },
   "historial": [
     {
       "gen": 11,
       "ts": "2026-12-17T05:16:29.644Z"
-    },
-    {
-      "gen": 12,
-      "ts": "2026-12-17T20:46:10.019Z"
     }
   ],
-  "ultima_evolucion": "2026-12-17T20:46:10.019Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
 }
