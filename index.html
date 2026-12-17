@@ -1198,30 +1198,26 @@ async function agentReachReact(noticias, tema) {
   const t0 = Date.now();
 
   // Paso 1 — Thought: clasificar
-  scratch.push({ step: 1, thought: 'Clasificar las noticias por categoría temática.', action: 'clasificarNoticias' });
   const categorias = _reactClasificar(noticias);
   const resumenCat = Object.entries(categorias).filter(([_,v]) => v.length).map(([k,v]) => `${k}:${v.length}`).join(' ');
-  scratch.push({ step: 1, observation: resumenCat || 'sin categorías' });
+  scratch.push({ step: 1, thought: 'Clasificar las noticias por categoría temática.', observation: resumenCat || 'sin categorías' });
 
   // Paso 2 — Thought: decidir qué categorías sintetizar
   const activas = Object.entries(categorias).filter(([_,v]) => v.length > 0);
-  scratch.push({ step: 2, thought: `¿Hay ${activas.length} categorías con datos suficientes?`, action: 'sintetizarCategorias' });
   const sintesis = {};
   activas.forEach(([cat, items]) => {
     sintesis[cat] = _reactSintetizar(cat, items, window.EVO_PROMPTS?.prompts);
   });
-  scratch.push({ step: 2, observation: `sintetizadas ${Object.keys(sintesis).length} categorías` });
+  scratch.push({ step: 2, thought: `¿Hay ${activas.length} categorías con datos suficientes?`, observation: `sintetizadas ${Object.keys(sintesis).length} categorías` });
 
   // Paso 3 — Thought: métricas
-  scratch.push({ step: 3, thought: 'Calcular relevancia y cobertura.', action: 'calcularMetricas' });
   const fuentes = [...new Set(noticias.map(n => n.fuente))];
   const apis = [...new Set(noticias.map(n => n.api).filter(Boolean))];
   const relevancia = (typeof calcularRelevanciaNoticias === 'function') ? calcularRelevanciaNoticias(noticias) : 0;
   const metricas = { relevancia, fuentes, apis, total: noticias.length };
-  scratch.push({ step: 3, observation: `relevancia ${relevancia}% · ${fuentes.length} fuentes` });
+  scratch.push({ step: 3, thought: 'Calcular relevancia y cobertura.', observation: `relevancia ${relevancia}% · ${fuentes.length} fuentes` });
 
   // Paso 4 — Thought: ensamblar
-  scratch.push({ step: 4, thought: 'Ensamblar el análisis final.', action: 'ensamblarAnalisis' });
   const prompts = window.EVO_PROMPTS?.prompts || {};
   let analisis = `Titular: ${tema || 'Ecuador'} 2026: Análisis desde la perspectiva global\n\n`;
   analisis += `Subtítulo: Análisis construido con ${noticias.length} publicaciones reales de ${fuentes.length} fuentes internacionales\n\n`;
@@ -1235,7 +1231,7 @@ async function agentReachReact(noticias, tema) {
   }
   analisis += `\nContexto Ecuador vs Alemania:\n${prompts.cierre || 'Ecuador y Alemania, pese a sus diferencias estructurales, comparten desafíos comunes.'}\n\n`;
   analisis += `Cierre:\nEcuador se encuentra en una coyuntura que combina desafíos internos con oportunidades de proyección internacional. Los datos recopilados de ${fuentes.length} fuentes sugieren un dinamismo relevante, aunque con tensiones que requieren atención.\n`;
-  scratch.push({ step: 4, observation: `análisis ${analisis.length} chars` });
+  scratch.push({ step: 4, thought: 'Ensamblar el análisis final.', observation: `análisis ${analisis.length} chars` });
 
   // Paso 5 — Thought: verificar calidad
   const check = _reactVerificar(analisis, noticias, metricas);
