@@ -1342,6 +1342,8 @@ EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`}`;
     } catch (e) {
         Diagnostico.log(`IA falló o timeout (${e.message})`, 'error');
         Diagnostico.log('🧠 Activando FALLBACK IA INTELIGENTE…', 'warn');
+
+
         document.getElementById('faseInfo').textContent = '🧠 Fallback IA: rehumanizando con Datamuse + LanguageTool…';
         oc.innerHTML = '<div class="spinner"></div><div class="loading-text">🧠 Fallback IA activo: rehumanizando…</div>';
         
@@ -1352,6 +1354,29 @@ EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`}`;
             renderNoticias();
         }
         
+        // 🔌 FUSIÓN AGENT-REACH COMO IA DE RESPALDO (síncrono)
+        try {
+            const temaFB = (typeof temaAuto !== 'undefined' && temaAuto) ? temaAuto : 'Ecuador';
+            const t0FB = Date.now();
+            const arData = await agentReach.buscarAmpliado(temaFB);
+            const noticiasAR = [
+                ...(arData.github || []),
+                ...(arData.reddit || []),
+                ...(arData.wiki || []),
+                ...(arData.hackerNews || []),
+                ...(arData.gdelt || [])
+            ];
+            if (noticiasAR.length) {
+                noticias = [...noticias, ...noticiasAR];
+                todasNoticias = noticias;
+                renderNoticias();
+                Diagnostico.log('🔌 Agent-Reach AMPLIADO fusionado: +' + noticiasAR.length + ' noticias al fallback', 'ok');
+            }
+            if (window.EvoGlobal) { try { await EvoGlobal.registrarExito('Agent-Reach', true, Date.now() - t0FB); } catch (e) {} }
+        } catch (eAR) {
+            Diagnostico.log('Agent-Reach ampliado falló: ' + eAR.message, 'warn');
+        }
+
         const fallback = await generarFallbackInteligente(noticias);
         
         if (fallback) {
