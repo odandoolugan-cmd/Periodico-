@@ -1,22 +1,24 @@
 {
   "version": 1,
-  "generacion": 11,
+  "generacion": 10,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
       "fail": 1,
       "latenciaTotal": 4577,
       "llamadas": 1
+    },
+    "Google": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 154,
+      "llamadas": 1
     }
   },
   "pesos": {
-    "Pollinations": 0.254
+    "Pollinations": 0.254,
+    "Google": 0.298
   },
-  "historial": [
-    {
-      "gen": 11,
-      "ts": "2026-12-17T01:32:38.920Z"
-    }
-  ],
-  "ultima_evolucion": "2026-12-17T01:32:38.920Z"
+  "historial": [],
+  "ultima_evolucion": "2026-12-16T18:39:13.080Z"
 }
