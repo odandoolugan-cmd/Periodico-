@@ -17,14 +17,14 @@
     "OpenRouter": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 1842,
+      "latenciaTotal": 2092,
       "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
-    "OpenRouter": 0.282
+    "OpenRouter": 0.279
   },
   "historial": [
     {
