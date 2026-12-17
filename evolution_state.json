@@ -11,7 +11,7 @@
     "Agent-Reach": {
       "ok": 3,
       "fail": 0,
-      "latenciaTotal": 59556,
+      "latenciaTotal": 61230,
       "llamadas": 3
     },
     "Agent-Reach-Fallback": {
@@ -23,7 +23,7 @@
   },
   "pesos": {
     "Pollinations": 0.252,
-    "Agent-Reach": 0.801,
+    "Agent-Reach": 0.796,
     "Agent-Reach-Fallback": 1
   },
   "historial": [
