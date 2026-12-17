@@ -17,7 +17,7 @@
     "Mistral AI": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 406,
+      "latenciaTotal": 394,
       "llamadas": 1
     }
   },
