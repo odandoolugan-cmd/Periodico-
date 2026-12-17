@@ -8,16 +8,16 @@
       "latenciaTotal": 9598,
       "llamadas": 2
     },
-    "Google": {
+    "Mistral AI": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 835,
+      "latenciaTotal": 970,
       "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
-    "Google": 0.292
+    "Mistral AI": 0.29
   },
   "historial": [],
   "ultima_evolucion": "2026-12-16T18:39:13.080Z"
