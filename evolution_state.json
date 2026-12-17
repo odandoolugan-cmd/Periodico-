@@ -4,9 +4,9 @@
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
-      "fail": 2,
-      "latenciaTotal": 9598,
-      "llamadas": 2
+      "fail": 3,
+      "latenciaTotal": 13152,
+      "llamadas": 3
     },
     "Agent-Reach": {
       "ok": 2,
@@ -19,19 +19,12 @@
       "fail": 0,
       "latenciaTotal": 0,
       "llamadas": 3
-    },
-    "OpenRouter": {
-      "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 789,
-      "llamadas": 1
     }
   },
   "pesos": {
-    "Pollinations": 0.252,
+    "Pollinations": 0.256,
     "Agent-Reach": 0.752,
-    "Agent-Reach-Fallback": 1,
-    "OpenRouter": 0.292
+    "Agent-Reach-Fallback": 1
   },
   "historial": [
     {
