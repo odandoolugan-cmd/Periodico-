@@ -14,17 +14,17 @@
       "latenciaTotal": 29064,
       "llamadas": 1
     },
-    "OpenRouter": {
+    "Orca Router": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 355,
+      "latenciaTotal": 483,
       "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
     "Agent-Reach": 0.709,
-    "OpenRouter": 0.296
+    "Orca Router": 0.295
   },
   "historial": [],
   "ultima_evolucion": "2026-12-16T18:39:13.080Z"
