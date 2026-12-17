@@ -15,23 +15,16 @@
       "llamadas": 2
     },
     "Agent-Reach-Fallback": {
-      "ok": 3,
+      "ok": 4,
       "fail": 0,
       "latenciaTotal": 0,
-      "llamadas": 3
-    },
-    "Agent-Reach-React": {
-      "ok": 1,
-      "fail": 0,
-      "latenciaTotal": 55,
-      "llamadas": 1
+      "llamadas": 4
     }
   },
   "pesos": {
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
-    "Agent-Reach-Fallback": 1,
-    "Agent-Reach-React": 0.999
+    "Agent-Reach-Fallback": 1
   },
   "historial": [
     {
