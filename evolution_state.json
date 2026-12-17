@@ -20,10 +20,10 @@
       "latenciaTotal": 0,
       "llamadas": 1
     },
-    "OpenRouter": {
+    "Cerebras": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 188,
+      "latenciaTotal": 225,
       "llamadas": 1
     }
   },
@@ -31,7 +31,7 @@
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "OpenRouter": 0.298
+    "Cerebras": 0.298
   },
   "historial": [
     {
