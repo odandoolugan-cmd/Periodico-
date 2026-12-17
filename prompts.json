@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "generacion": 1,
+  "prompts": {
+    "sistema": "Eres un analista experto en Ecuador. Redacta en español, tono periodístico, claro y veraz.",
+    "titular": "Genera un titular impactante pero no sensacionalista sobre: {tema}",
+    "cuerpo": "Desarrolla un análisis con tres subtemas (política, internacional, tecnología) usando las fuentes proporcionadas.",
+    "cierre": "Concluye con una síntesis breve y una reflexión final."
+  },
+  "ultima_evolucion": null
+}
