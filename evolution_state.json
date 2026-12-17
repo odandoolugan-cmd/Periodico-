@@ -8,16 +8,16 @@
       "latenciaTotal": 4577,
       "llamadas": 1
     },
-    "OpenRouter": {
+    "Cerebras": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 247,
+      "latenciaTotal": 257,
       "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.254,
-    "OpenRouter": 0.298
+    "Cerebras": 0.297
   },
   "historial": [],
   "ultima_evolucion": "2026-12-16T18:39:13.080Z"
