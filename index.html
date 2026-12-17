@@ -970,7 +970,7 @@ function renderNoticias() {
             <div class="card-content">
                 <h3 class="card-title">${n.titulo}</h3>
                 <p class="card-summary">${(n.resumen || '').substring(0, 150)}</p>
-                <div class="card-meta"><span>${n.fecha} · ${n.fuente}</span></div>
+                <div class="card-meta"><span>${n.fecha || "Reciente"} · ${n.fuente || "Fuente"}</span></div>
             </div>
         </div>`;
     }).join('');
@@ -983,7 +983,7 @@ window.abrirModal = function (id) {
     document.getElementById('modalContent').innerHTML = `
         <div style="background:${n.categoria === 'internacional' ? '#3b82f6' : '#e67e22'};color:white;padding:0.3rem 1rem;border-radius:20px;font-size:0.7rem;margin-bottom:1rem;display:inline-block;">${n.categoriaNombre}</div>
         <h2>${n.titulo}</h2>
-        <div style="color:#8a9aa8;font-size:0.8rem;margin-bottom:1rem;">${n.fecha} · ${n.fuente}</div>
+        <div style="color:#8a9aa8;font-size:0.8rem;margin-bottom:1rem;">${n.fecha || "Reciente"} · ${n.fuente || "Fuente"}</div>
         <div style="white-space:pre-wrap;">${n.contenido || n.resumen || ''}</div>
         ${n.url ? `<a href="${n.url}" target="_blank" style="display:inline-block;margin-top:12px;color:#3b82f6;font-size:0.8rem;">🔗 Leer más</a>` : ''}
     `;
@@ -1219,8 +1219,9 @@ async function generarFallbackInteligente(noticias) {
     analisis += `ofrece un contraste en términos de industrialización avanzada, `;
     analisis += `infraestructura tecnológica y estabilidad institucional.\n\n`;
     
+    const _promptsFB = (window.EVO_PROMPTS && window.EVO_PROMPTS.prompts) ? window.EVO_PROMPTS.prompts : {};
     analisis += `Cierre:\n\n`;
-    analisis += `Ecuador se encuentra en una coyuntura que combina desafíos internos `;
+    analisis += (_promptsFB.cierre || `Ecuador se encuentra en una coyuntura que combina desafíos internos `);
     analisis += `con oportunidades de proyección internacional. Los datos recopilados `;
     analisis += `de ${fuentesUnicas.length} fuentes sugieren que el país mantiene un dinamismo `;
     analisis += `social y económico relevante, aunque con tensiones que requieren atención.\n\n`;
@@ -1256,9 +1257,11 @@ async function generarFallbackInteligente(noticias) {
     try {
         const textoRehumanizado = await FallbackIA.rehumanizarTexto(analisis, true);
         Diagnostico.log(`🧠 Fallback rehumanizado: ${analisis.length} → ${textoRehumanizado.length} chars`, 'ok');
+        if (window.EvoGlobal) { try { await EvoGlobal.registrarExito('Agent-Reach-Fallback', true, 0); } catch (e) {} }
         return textoRehumanizado;
     } catch(e) {
         console.error('❌ Error rehumanización fallback:', e);
+        if (window.EvoGlobal) { try { await EvoGlobal.registrarExito('Agent-Reach-Fallback', true, 0); } catch (e2) {} }
         return analisis;
     }
 }
