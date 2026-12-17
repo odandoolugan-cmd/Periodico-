@@ -14,17 +14,17 @@
       "latenciaTotal": 49558,
       "llamadas": 2
     },
-    "Cerebras": {
+    "OpenRouter": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 229,
+      "latenciaTotal": 221,
       "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
-    "Cerebras": 0.298
+    "OpenRouter": 0.298
   },
   "historial": [
     {
