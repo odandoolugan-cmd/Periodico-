@@ -1047,7 +1047,20 @@ function calcularRelevanciaNoticias(noticias) {
     else if (conResumen.length >= 5) score += 15;
     else if (conResumen.length >= 1) score += 8;
     
-    return Math.round((score / maxScore) * 100);
+    const pct = Math.round((score / maxScore) * 100);
+    const umbral = (window.EVO_CONFIG && window.EVO_CONFIG.umbralCalidad != null)
+        ? Math.round(window.EVO_CONFIG.umbralCalidad * 100)
+        : 75;
+    let nivel;
+    if (pct >= umbral) nivel = 'ALTA';
+    else if (pct >= Math.round(umbral * 0.7)) nivel = 'MEDIA';
+    else nivel = 'BAJA';
+
+    // Actualizar el span qualityScore si existe
+    const qs = document.getElementById('qualityScore');
+    if (qs) qs.textContent = nivel;
+
+    return pct;
 }
 
 // Resumen extendido de noticias
