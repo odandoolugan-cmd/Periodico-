@@ -11,7 +11,7 @@
     "Cerebras": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 300,
+      "latenciaTotal": 266,
       "llamadas": 1
     }
   },
