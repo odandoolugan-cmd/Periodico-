@@ -271,6 +271,7 @@
         <button class="tool-btn-big core" id="btnCoreBig">🧬 Core 403M</button>
         <button class="tool-btn-big agent" id="btnAgentBig">🔌 Agent-Reach</button>
         <button class="tool-btn-big fallback" id="btnFallbackBig">🧠 Fallback IA</button>
+        <button class="tool-btn-big" id="btnAgente" style="background:linear-gradient(135deg,#7c3aed,#1e293b);color:#e9d5ff;border-color:#a78bfa;">🤖 Agente</button>
         <button class="tool-btn-big" id="btnConciencia" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#a7f3d0;border-color:#10b981;">🧠 Conciencia</button>
     </div>
 
@@ -1677,6 +1678,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!window.EvoGlobal || !EvoGlobal.consciencia) { alert('EvoGlobal aún no cargó'); return; }
     const c = await EvoGlobal.consciencia();
     mostrarModal('🧠 Conciencia del sistema', JSON.stringify(c, null, 2));
+  };
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btnAgente');
+  if (btn) btn.onclick = async () => {
+    if (!window.EvoGlobal || !EvoGlobal.agenteCiclo) { alert('Agente no disponible aún'); return; }
+    const plan = await EvoGlobal.agentePensar();
+    const c = await EvoGlobal.consciencia();
+    let msg = '🧠 Conciencia actual:\n';
+    msg += `Gen ${c.generacion} · Mejor: ${c.mejor_proveedor} (${c.mejor_peso})\n`;
+    msg += `Umbral: ${c.umbral_calidad} · Prompts gen: ${c.prompts_generacion}\n\n`;
+    msg += `🤖 Plan de acciones (${plan.acciones.length}):\n`;
+    plan.acciones.forEach((a, i) => { msg += `${i+1}. ${a.tipo}: ${a.motivo}\n`; });
+    if (plan.acciones.length === 0) msg += '   (nada que cambiar)';
+    if (!confirm(msg + '\n\n¿Ejecutar el plan?')) return;
+    const res = await EvoGlobal.agenteCiclo();
+    mostrarModal('🤖 Agente ejecutado', JSON.stringify(res, null, 2));
   };
 });
 
