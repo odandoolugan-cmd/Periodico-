@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 12,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -19,22 +19,25 @@
       "fail": 0,
       "latenciaTotal": 0,
       "llamadas": 1
+    },
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 96,
+      "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
-    "Agent-Reach-Fallback": 1
+    "Agent-Reach-Fallback": 1,
+    "OpenRouter": 0.299
   },
   "historial": [
     {
       "gen": 11,
       "ts": "2026-12-17T05:16:29.644Z"
-    },
-    {
-      "gen": 12,
-      "ts": "2026-12-17T22:13:43.624Z"
     }
   ],
-  "ultima_evolucion": "2026-12-17T22:13:43.624Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
 }
