@@ -4,27 +4,20 @@
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
-      "fail": 2,
-      "latenciaTotal": 9598,
-      "llamadas": 2
+      "fail": 3,
+      "latenciaTotal": 14088,
+      "llamadas": 3
     },
     "Agent-Reach": {
       "ok": 1,
       "fail": 0,
       "latenciaTotal": 29064,
       "llamadas": 1
-    },
-    "Google": {
-      "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 763,
-      "llamadas": 1
     }
   },
   "pesos": {
-    "Pollinations": 0.252,
-    "Agent-Reach": 0.709,
-    "Google": 0.292
+    "Pollinations": 0.253,
+    "Agent-Reach": 0.709
   },
   "historial": [],
   "ultima_evolucion": "2026-12-16T18:39:13.080Z"
