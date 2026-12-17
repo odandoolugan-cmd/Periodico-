@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 10,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -12,6 +12,11 @@
   "pesos": {
     "Pollinations": 0.252
   },
-  "historial": [],
-  "ultima_evolucion": "2026-12-16T18:39:13.080Z"
+  "historial": [
+    {
+      "gen": 11,
+      "ts": "2026-12-17T02:09:53.829Z"
+    }
+  ],
+  "ultima_evolucion": "2026-12-17T02:09:53.829Z"
 }
