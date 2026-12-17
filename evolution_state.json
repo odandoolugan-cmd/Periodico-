@@ -11,13 +11,13 @@
     "Agent-Reach": {
       "ok": 1,
       "fail": 0,
-      "latenciaTotal": 12739,
+      "latenciaTotal": 29064,
       "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
-    "Agent-Reach": 0.873
+    "Agent-Reach": 0.709
   },
   "historial": [],
   "ultima_evolucion": "2026-12-16T18:39:13.080Z"
