@@ -1532,5 +1532,15 @@ if (window.EvoGlobal) {
 }
 </script>
 
+
+<script>
+if (window.EvoGlobal) {
+  EvoGlobal.leerArchivo("prompts.json").then(p => {
+    window.EVO_PROMPTS = p || {};
+    console.log('🧬 Prompts globales cargados:', window.EVO_PROMPTS);
+  }).catch(console.warn);
+}
+</script>
+
 </body>
 </html>
