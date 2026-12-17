@@ -1657,5 +1657,17 @@ if (window.EvoGlobal) {
 }
 </script>
 
+
+<script>
+// 🧠 Montar widget de conciencia global (solo si EvoGlobal está disponible)
+(function montarEvo() {
+  if (window.EvoGlobal && typeof EvoGlobal.montarWidget === 'function') {
+    EvoGlobal.montarWidget();
+  } else {
+    setTimeout(montarEvo, 800);
+  }
+})();
+</script>
+
 </body>
 </html>
