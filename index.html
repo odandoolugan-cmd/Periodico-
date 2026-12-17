@@ -1271,6 +1271,7 @@ async function generarAnalisis(usarNoticiasExistentes = false) {
                 noticias.slice(0, 15).forEach((n, i) => { contexto += `${i + 1}. [${n.fuente}] ${n.titulo}\n`; });
             }
             
+            const _cuerpoEvo = (window.EVO_PROMPTS && window.EVO_PROMPTS.prompts && window.EVO_PROMPTS.prompts.cuerpo) ? window.EVO_PROMPTS.prompts.cuerpo : null;
             const prompt = `Eres periodista alemán senior analizando Ecuador.
 
 TEMA: ${temaAuto}
@@ -1278,7 +1279,7 @@ TEMA: ${temaAuto}
 DATOS REALES DE APIs PERIODÍSTICAS:
 ${contexto}
 
-Genera un ANÁLISIS EDITORIAL COMPLETO con esta estructura exacta:
+${_cuerpoEvo || `Genera un ANÁLISIS EDITORIAL COMPLETO con esta estructura exacta:
 
 Titular: (máximo 12 palabras)
 Subtítulo: (una línea)
@@ -1288,10 +1289,10 @@ Contexto Ecuador vs Alemania:
 Cierre:
 Ficha de Datos Clave:
 
-EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`;
+EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`}`;
             
             const r = await llamarIAParalelo([
-                { role: 'system', content: 'Eres periodista alemán senior. Responde en español. NO uses asteriscos.' },
+                { role: 'system', content: (window.EVO_PROMPTS && window.EVO_PROMPTS.prompts && window.EVO_PROMPTS.prompts.sistema) ? window.EVO_PROMPTS.prompts.sistema : 'Eres periodista alemán senior. Responde en español. NO uses asteriscos.' },
                 { role: 'user', content: prompt }
             ], 3000);
             
