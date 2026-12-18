@@ -273,6 +273,7 @@
         <button class="tool-btn-big fallback" id="btnFallbackBig">🧠 Fallback IA</button>
         <button class="tool-btn-big" id="btnAgente" style="background:linear-gradient(135deg,#7c3aed,#1e293b);color:#e9d5ff;border-color:#a78bfa;">🤖 Agente</button>
         <button class="tool-btn-big" id="btnConciencia" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#a7f3d0;border-color:#10b981;">🧠 Conciencia</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;color:#e9d5ff;background:#1e293b;padding:6px 12px;border-radius:20px;border:1px solid #a78bfa;cursor:pointer;"><input type="checkbox" id="chkAutonomo" checked style="cursor:pointer;"> 🤖 Autónomo</label>
     </div>
 
     <div class="diagnostico-panel collapsed" id="diagPanel">
@@ -1757,6 +1758,22 @@ if (window.EvoGlobal && typeof EvoGlobal.iniciarAutoMonitor === 'function') {
   EvoGlobal.iniciarAutoMonitor();
   console.log('🤖 Auto-monitor iniciado (cada 5 min)');
 }
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const chk = document.getElementById('chkAutonomo');
+  if (chk) {
+    if (window.EvoGlobal && EvoGlobal.autonomoActivo) chk.checked = EvoGlobal.autonomoActivo();
+    chk.onchange = () => {
+      if (window.EvoGlobal && EvoGlobal.setAutonomo) {
+        EvoGlobal.setAutonomo(chk.checked);
+        console.log('🤖 Modo autónomo:', chk.checked ? 'activado' : 'desactivado');
+      }
+    };
+  }
+});
 </script>
 
 </body>
