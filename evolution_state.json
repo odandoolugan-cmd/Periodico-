@@ -20,10 +20,10 @@
       "latenciaTotal": 0,
       "llamadas": 4
     },
-    "Mistral AI": {
+    "OpenRouter": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 1420,
+      "latenciaTotal": 1825,
       "llamadas": 1
     }
   },
@@ -31,7 +31,7 @@
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.286
+    "OpenRouter": 0.282
   },
   "historial": [
     {
