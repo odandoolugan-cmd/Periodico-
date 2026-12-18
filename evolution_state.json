@@ -31,12 +31,6 @@
       "fail": 1,
       "latenciaTotal": 854,
       "llamadas": 1
-    },
-    "Agent-Reach-React": {
-      "ok": 1,
-      "fail": 0,
-      "latenciaTotal": 28,
-      "llamadas": 1
     }
   },
   "pesos": {
@@ -44,8 +38,7 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.779,
-    "Cerebras": 0.291,
-    "Agent-Reach-React": 1
+    "Cerebras": 0.291
   },
   "historial": [
     {
@@ -63,5 +56,45 @@
       "agente": []
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "señales_ema": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "suma": 9,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-18T22:41:43.284Z"
+  }
 }
