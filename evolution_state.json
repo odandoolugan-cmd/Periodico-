@@ -23,7 +23,7 @@
     "Cerebras": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 1252,
+      "latenciaTotal": 1228,
       "llamadas": 1
     }
   },
@@ -31,7 +31,7 @@
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Cerebras": 0.287
+    "Cerebras": 0.288
   },
   "historial": [
     {
