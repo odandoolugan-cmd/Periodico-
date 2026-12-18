@@ -35,7 +35,7 @@
     "OpenRouter": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 240,
+      "latenciaTotal": 274,
       "llamadas": 1
     }
   },
@@ -45,7 +45,7 @@
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.754,
     "Cerebras": 0.291,
-    "OpenRouter": 0.298
+    "OpenRouter": 0.297
   },
   "historial": [
     {
