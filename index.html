@@ -1280,6 +1280,18 @@ async function agentReachReact(noticias, tema) {
     try { await EvoGlobal.registrarExito('Agent-Reach-React', check.ok, Date.now() - t0); } catch (e) {}
   }
 
+  // 🧠 Guardar señales Setun en evolution_state.json
+  try {
+    if (window.EvoGlobal && typeof EvoGlobal.consciencia === 'function' && typeof EvoGlobal.setunEvaluar === 'function') {
+      const consciencia = await EvoGlobal.consciencia();
+      const setun = EvoGlobal.setunEvaluar(consciencia);
+      await EvoGlobal.setunGuardar(setun.señales, setun.estado, setun.tendencia);
+      if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
+        Diagnostico.log(`🧠 Setun: ${setun.señales.join('|')} → estado ${setun.estado} (${setun.tendencia})`, 'ok');
+      }
+    }
+  } catch (e) {}
+
   return { analisis, metricas, scratch, ok: check.ok, motivo: check.motivo, ms: Date.now() - t0 };
 }
 
