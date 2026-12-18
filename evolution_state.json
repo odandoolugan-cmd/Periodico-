@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 12,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -25,23 +25,26 @@
       "fail": 0,
       "latenciaTotal": 24600,
       "llamadas": 1
+    },
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 213,
+      "llamadas": 1
     }
   },
   "pesos": {
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.754
+    "Mistral AI": 0.754,
+    "OpenRouter": 0.298
   },
   "historial": [
     {
       "gen": 11,
       "ts": "2026-12-17T05:16:29.644Z"
-    },
-    {
-      "gen": 12,
-      "ts": "2026-12-18T00:45:39.927Z"
     }
   ],
-  "ultima_evolucion": "2026-12-18T00:45:39.927Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
 }
