@@ -15,10 +15,10 @@
       "llamadas": 2
     },
     "Agent-Reach-Fallback": {
-      "ok": 6,
+      "ok": 5,
       "fail": 0,
       "latenciaTotal": 0,
-      "llamadas": 6
+      "llamadas": 5
     },
     "Mistral AI": {
       "ok": 3,
@@ -53,6 +53,11 @@
     {
       "gen": 11,
       "ts": "2026-12-18T21:21:06.205Z",
+      "agente": []
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-18T22:44:15.464Z",
       "agente": []
     }
   ],
