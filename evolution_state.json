@@ -23,7 +23,7 @@
     "Mistral AI": {
       "ok": 2,
       "fail": 0,
-      "latenciaTotal": 42233,
+      "latenciaTotal": 42720,
       "llamadas": 2
     },
     "Cerebras": {
@@ -37,7 +37,7 @@
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.789,
+    "Mistral AI": 0.786,
     "Cerebras": 0.291
   },
   "historial": [
