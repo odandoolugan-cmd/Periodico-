@@ -20,10 +20,10 @@
       "latenciaTotal": 0,
       "llamadas": 4
     },
-    "Orca Router": {
+    "Mistral AI": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 784,
+      "latenciaTotal": 950,
       "llamadas": 1
     }
   },
@@ -31,7 +31,7 @@
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Orca Router": 0.292
+    "Mistral AI": 0.29
   },
   "historial": [
     {
