@@ -1692,13 +1692,20 @@ document.addEventListener('DOMContentLoaded', () => {
     msg += `Gen ${c.generacion} · Mejor: ${c.mejor_proveedor} (${c.mejor_peso})\n`;
     msg += `Umbral: ${c.umbral_calidad} · Prompts gen: ${c.prompts_generacion}\n\n`;
     msg += `🤖 Plan de acciones (${plan.acciones.length}):\n`;
-    plan.acciones.forEach((a, i) => { msg += `${i+1}. ${a.tipo}: ${a.motivo}\n`; });
+    plan.acciones.forEach((a, i) => { msg += `${i+1}. [${a.seguro ? 'AUTO' : 'CONFIRMAR'}] ${a.tipo}: ${a.motivo}\n`; });
     if (plan.acciones.length === 0) msg += '   (nada que cambiar)';
-    if (!confirm(msg + '\n\n¿Ejecutar el plan?')) return;
-    const res = await EvoGlobal.agenteCiclo();
-    mostrarModal('🤖 Agente ejecutado', JSON.stringify(res, null, 2));
+    if (!confirm(msg + '\n\n¿Ejecutar las acciones AUTO y pedir confirmación para las demás?')) return;
+    const res = await EvoGlobal.agenteCiclo({ auto: true });
+    let msg2 = '✅ Aplicadas: ' + res.resultado.aplicadas + '\n\n';
+    msg2 += res.resultado.detalle.join('\n') + '\n\n';
+    if (res.resultado.requiereConfirmacion && res.resultado.requiereConfirmacion.length > 0) {
+      msg2 += '⚠️ Requieren confirmación manual:\n';
+      res.resultado.requiereConfirmacion.forEach(a => { msg2 += `- ${a.tipo}: ${a.motivo}\n`; });
+    }
+    mostrarModal('🤖 Agente ejecutado', msg2);
   };
 });
+
 
 </body>
 </html>
