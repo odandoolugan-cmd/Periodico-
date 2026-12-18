@@ -29,7 +29,7 @@
     "Cerebras": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 844,
+      "latenciaTotal": 854,
       "llamadas": 1
     }
   },
@@ -38,7 +38,7 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.754,
-    "Cerebras": 0.292
+    "Cerebras": 0.291
   },
   "historial": [
     {
