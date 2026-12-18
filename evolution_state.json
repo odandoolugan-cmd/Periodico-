@@ -31,6 +31,12 @@
       "fail": 1,
       "latenciaTotal": 854,
       "llamadas": 1
+    },
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 9322,
+      "llamadas": 1
     }
   },
   "pesos": {
@@ -38,7 +44,8 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.786,
-    "Cerebras": 0.291
+    "Cerebras": 0.291,
+    "OpenRouter": 0.207
   },
   "historial": [
     {
@@ -48,11 +55,6 @@
     {
       "gen": 11,
       "ts": "2026-12-18T02:09:30.093Z",
-      "agente": []
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-18T21:16:20.568Z",
       "agente": []
     }
   ],
