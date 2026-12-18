@@ -31,6 +31,12 @@
       "fail": 1,
       "latenciaTotal": 854,
       "llamadas": 1
+    },
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 367,
+      "llamadas": 1
     }
   },
   "pesos": {
@@ -38,7 +44,8 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.754,
-    "Cerebras": 0.291
+    "Cerebras": 0.291,
+    "OpenRouter": 0.296
   },
   "historial": [
     {
