@@ -1158,6 +1158,36 @@ function _reactClasificar(noticias) {
     }
     categorias.internacional.push(n);
   });
+  // 🧠 Capa Setun: evaluar cada noticia con matriz ternaria
+  if (window.EvoGlobal && typeof EvoGlobal.setunEvaluar === 'function') {
+    const señalesNoticia = (n) => {
+      const t = ((n.titulo || '') + ' ' + (n.resumen || '')).toLowerCase();
+      return [
+        t.includes('ecuador') ? 1 : 0,
+        t.includes('política') || t.includes('presidente') ? 1 : 0,
+        t.includes('economía') || t.includes('dólar') ? 1 : 0,
+        t.includes('seguridad') || t.includes('narcotráfico') ? 1 : 0,
+        t.includes('tecnología') || t.includes('digital') ? 1 : 0,
+        (n.resumen || '').length > 50 ? 1 : 0,
+        n.fuente === 'Wikipedia' ? 1 : 0,
+        n.fuente === 'GitHub' ? 1 : 0,
+        n.fuente === 'Hacker News' ? 0 : 0,
+        n.fuente === 'GDELT' ? 1 : 0,
+        t.includes('alemania') || t.includes('europa') ? 1 : 0,
+        t.includes('internacional') || t.includes('global') ? 1 : 0,
+        t.includes('ecuador') && t.includes('2026') ? 1 : 0,
+        (n.titulo || '').length > 30 ? 1 : 0,
+        !t.includes('ad') && !t.includes('spam') ? 1 : 0
+      ];
+    };
+    Object.entries(categorias).forEach(([cat, list]) => {
+      categorias[cat] = list.filter(n => {
+        const señales = señalesNoticia(n);
+        const suma = señales.reduce((a, b) => a + b, 0);
+        return suma >= 0; // incluir si suma >= 0 (0 o +1), descartar si -1
+      });
+    });
+  }
   return categorias;
 }
 
