@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 11,
+  "generacion": 12,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -56,10 +56,9 @@
       "agente": []
     },
     {
-      "gen": 11,
-      "ts": "2026-12-18T22:40:52.434Z",
-      "agente": []
+      "gen": 12,
+      "ts": "2026-12-18T22:41:06.019Z"
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
+  "ultima_evolucion": "2026-12-18T22:41:06.019Z"
 }
