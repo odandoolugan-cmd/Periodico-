@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 12,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -138,11 +138,41 @@
       "setun": null
     },
     {
-      "gen": 12,
-      "ts": "2026-12-19T21:54:16.935Z"
+      "gen": 11,
+      "ts": "2026-12-19T21:54:18.532Z",
+      "agente": [
+        {
+          "tipo": "mejorar_prompts",
+          "motivo": "prompts sin evolución en últimas 5 generaciones",
+          "seguro": false,
+          "archivo": "prompts.json"
+        }
+      ],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "suma": 11,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
   ],
-  "ultima_evolucion": "2026-12-19T21:54:16.935Z",
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
   "agente_log": [
     {
       "ts": "2026-12-19T21:16:12.160Z",
@@ -156,6 +186,50 @@
         ],
         "requiereConfirmacion": []
       }
+    },
+    {
+      "ts": "2026-12-19T21:54:18.579Z",
+      "accion": [
+        "mejorar_prompts"
+      ],
+      "resultado": {
+        "aplicadas": 0,
+        "detalle": [],
+        "requiereConfirmacion": [
+          {
+            "tipo": "mejorar_prompts",
+            "seguro": false,
+            "motivo": "prompts sin evolución en últimas 5 generaciones",
+            "archivo": "prompts.json",
+            "cambio": {
+              "generacion": 3
+            }
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "suma": 11,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-19T21:54:18.532Z"
+  }
 }
