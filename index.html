@@ -766,6 +766,18 @@ function fetchConTimeout(url, opciones = {}, timeoutMs = 8000) {
 }
 
 async function llamarIAParalelo(messages, maxTokens = 3000) {
+    // 🧠 Capa Setun: ordenar proveedores por peso (consciencia)
+    if (window.EvoGlobal && typeof EvoGlobal.consciencia === 'function') {
+        try {
+            const c = await EvoGlobal.consciencia();
+            const pesos = c.pesos || {};
+            IA_PROVEEDORES.sort((a, b) => (pesos[b.nombre] || 0.5) - (pesos[a.nombre] || 0.5));
+            if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
+                Diagnostico.log(`🧠 Setun proveedores ordenados por peso: ${IA_PROVEEDORES.slice(0, 3).map(p => p.nombre).join(', ')}...`, 'ok');
+            }
+        } catch (e) {}
+    }
+
     Diagnostico.log(`Lanzando ${IA_PROVEEDORES.length} proveedores · ${IA_PROVEEDORES.reduce((a, p) => a + p.modelos.length, 0)} modelos free en paralelo…`, 'info');
     
     const promesas = [];
@@ -1022,6 +1034,36 @@ function actualizarAnalisisAutomatico(texto) {
 
 // Filtrar noticias basura
 function filtrarNoticiasBasura(noticias) {
+    // 🧠 Capa Setun: evaluar cada noticia con 15 señales ternarias
+    if (window.EvoGlobal && typeof EvoGlobal.setunEvaluar === 'function') {
+        const setunFiltrar = (n) => {
+            const t = ((n.titulo || '') + ' ' + (n.resumen || '')).toLowerCase();
+            const señales = [
+                t.includes('ecuador') ? 1 : 0,
+                (n.titulo || '').length > 15 ? 1 : 0,
+                (n.resumen || '').length > 30 ? 1 : 0,
+                !t.includes('ad ') && !t.includes('spam') ? 1 : -1,
+                n.fuente ? 1 : -1,
+                n.url ? 1 : 0,
+                t.includes('política') || t.includes('economía') || t.includes('seguridad') ? 1 : 0,
+                t.includes('tecnología') || t.includes('digital') ? 1 : 0,
+                t.includes('internacional') || t.includes('global') ? 1 : 0,
+                n.fecha ? 1 : 0,
+                !t.includes('test') && !t.includes('demo') ? 1 : -1,
+                (n.titulo || '').split(' ').length > 3 ? 1 : 0,
+                t.includes('2026') ? 1 : 0,
+                n.api ? 1 : 0,
+                !t.includes('undefined') ? 1 : -1
+            ];
+            const suma = señales.reduce((a, b) => a + b, 0);
+            return suma >= 0;
+        };
+        noticias = noticias.filter(n => setunFiltrar(n));
+        if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
+            Diagnostico.log(`🧠 Setun filtro: ${noticias.length} noticias tras filtro ternario`, 'ok');
+        }
+    }
+
     return noticias.filter(n => {
         // Título válido
         if (!n.titulo || n.titulo.trim().length < 10) return false;
@@ -1193,6 +1235,33 @@ function _reactClasificar(noticias) {
 }
 
 function _reactSintetizar(cat, items, prompts) {
+    // 🧠 Capa Setun: elegir el mejor titular entre 3 opciones
+    let _titularSetun = null;
+    if (window.EvoGlobal && typeof EvoGlobal.setunEvaluar === 'function') {
+        const titulares = [
+            `${cat} 2026: Análisis desde la perspectiva global`,
+            `${cat} 2026: Entre crisis y oportunidades`,
+            `${cat} 2026: El país en el escenario internacional`
+        ];
+        const mejor = titulares.reduce((best, t) => {
+            const señales = [
+                t.includes('2026') ? 1 : 0,
+                t.length > 30 ? 1 : 0,
+                t.includes('oportunidades') ? 1 : 0,
+                t.includes('Ecuador') ? 1 : 0,
+                t.split(' ').length > 5 ? 1 : 0,
+                t.includes('global') ? 1 : 0,
+                t.includes('internacional') ? 1 : 0,
+                t.includes('perspectiva') ? 1 : 0,
+                t.includes('crisis') ? 0 : 1,
+                t.includes('país') ? 1 : 0
+            ];
+            const suma = señales.reduce((a, b) => a + b, 0);
+            return suma > best.suma ? { t, suma } : best;
+        }, { t: titulares[0], suma: -Infinity });
+        _titularSetun = mejor.t;
+    }
+
   const fuentes = [...new Set(items.map(n => n.fuente))];
   const top = items.slice(0, 4);
   const base = {
