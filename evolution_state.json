@@ -28,9 +28,15 @@
     },
     "Cerebras": {
       "ok": 0,
-      "fail": 2,
-      "latenciaTotal": 1065,
-      "llamadas": 2
+      "fail": 1,
+      "latenciaTotal": 854,
+      "llamadas": 1
+    },
+    "Google": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 183,
+      "llamadas": 1
     }
   },
   "pesos": {
@@ -38,7 +44,8 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.779,
-    "Cerebras": 0.295
+    "Cerebras": 0.291,
+    "Google": 0.298
   },
   "historial": [
     {
