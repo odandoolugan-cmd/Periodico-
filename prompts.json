@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 1,
+  "generacion": 2,
   "prompts": {
     "sistema": "Eres un analista experto en Ecuador. Redacta en español, tono periodístico, claro y veraz.",
     "titular": "Genera un titular impactante pero no sensacionalista sobre: {tema}",
