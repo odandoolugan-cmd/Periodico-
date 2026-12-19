@@ -37,12 +37,6 @@
       "fail": 1,
       "latenciaTotal": 634,
       "llamadas": 1
-    },
-    "Agent-Reach-React": {
-      "ok": 1,
-      "fail": 0,
-      "latenciaTotal": 60,
-      "llamadas": 1
     }
   },
   "pesos": {
@@ -51,8 +45,7 @@
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
     "Cerebras": 0.292,
-    "Orca Router": 0.294,
-    "Agent-Reach-React": 0.999
+    "Orca Router": 0.294
   },
   "historial": [
     {
@@ -145,5 +138,22 @@
       "setun": null
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
+  "agente_log": [
+    {
+      "ts": "2026-12-19T21:15:19.952Z",
+      "accion": [
+        "mejorar_prompts",
+        "subir_umbral_setun"
+      ],
+      "resultado": {
+        "aplicadas": 1,
+        "detalle": [
+          "❌ mejorar_prompts: Failed to fetch",
+          "✅ subir_umbral_setun: Setun: estado +1 (creciente) → subir umbralCalidad a 0.80"
+        ],
+        "requiereConfirmacion": []
+      }
+    }
+  ]
 }
