@@ -9,10 +9,10 @@
       "llamadas": 2
     },
     "Agent-Reach": {
-      "ok": 2,
+      "ok": 3,
       "fail": 0,
-      "latenciaTotal": 49558,
-      "llamadas": 2
+      "latenciaTotal": 419728,
+      "llamadas": 3
     },
     "Agent-Reach-Fallback": {
       "ok": 6,
@@ -41,7 +41,7 @@
   },
   "pesos": {
     "Pollinations": 0.252,
-    "Agent-Reach": 0.752,
+    "Agent-Reach": 0.7,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
     "Cerebras": 0.292,
