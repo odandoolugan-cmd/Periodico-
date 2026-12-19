@@ -15,10 +15,10 @@
       "llamadas": 2
     },
     "Agent-Reach-Fallback": {
-      "ok": 6,
+      "ok": 5,
       "fail": 0,
       "latenciaTotal": 0,
-      "llamadas": 6
+      "llamadas": 5
     },
     "Mistral AI": {
       "ok": 3,
@@ -95,6 +95,25 @@
     {
       "gen": 11,
       "ts": "2026-12-19T01:10:18.392Z",
+      "agente": [
+        {
+          "tipo": "mejorar_prompts",
+          "motivo": "prompts sin evolución en últimas 5 generaciones",
+          "seguro": false,
+          "archivo": "prompts.json"
+        },
+        {
+          "tipo": "subir_umbral_setun",
+          "motivo": "Setun: estado +1 (creciente) → subir umbralCalidad a 0.80",
+          "seguro": false,
+          "archivo": "config_evolucion.json"
+        }
+      ],
+      "setun": null
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-19T01:28:31.592Z",
       "agente": [
         {
           "tipo": "mejorar_prompts",
