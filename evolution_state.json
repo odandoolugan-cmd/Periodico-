@@ -21,10 +21,10 @@
       "llamadas": 5
     },
     "Mistral AI": {
-      "ok": 4,
+      "ok": 3,
       "fail": 0,
-      "latenciaTotal": 87523,
-      "llamadas": 4
+      "latenciaTotal": 66153,
+      "llamadas": 3
     },
     "Cerebras": {
       "ok": 0,
@@ -37,7 +37,7 @@
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.781,
+    "Mistral AI": 0.779,
     "Cerebras": 0.291
   },
   "historial": [
@@ -59,6 +59,19 @@
       "gen": 11,
       "ts": "2026-12-18T22:44:15.464Z",
       "agente": []
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-19T00:28:03.027Z",
+      "agente": [
+        {
+          "tipo": "subir_umbral_setun",
+          "motivo": "Setun: estado +1 (creciente) → subir umbralCalidad a 0.80",
+          "seguro": false,
+          "archivo": "config_evolucion.json"
+        }
+      ],
+      "setun": null
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z"
