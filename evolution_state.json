@@ -15,10 +15,10 @@
       "llamadas": 2
     },
     "Agent-Reach-Fallback": {
-      "ok": 6,
+      "ok": 7,
       "fail": 0,
       "latenciaTotal": 0,
-      "llamadas": 6
+      "llamadas": 7
     },
     "Mistral AI": {
       "ok": 6,
@@ -138,45 +138,5 @@
       "setun": null
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
-  "agente_setun": {
-    "señales": [
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      -1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0
-    ],
-    "señales_ema": [
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      -1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0
-    ],
-    "suma": 10,
-    "estado": 1,
-    "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-19T21:15:21.536Z"
-  }
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
 }
