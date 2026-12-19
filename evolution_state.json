@@ -28,9 +28,9 @@
     },
     "Cerebras": {
       "ok": 0,
-      "fail": 2,
-      "latenciaTotal": 1597,
-      "llamadas": 2
+      "fail": 3,
+      "latenciaTotal": 2230,
+      "llamadas": 3
     },
     "Orca Router": {
       "ok": 0,
@@ -44,7 +44,7 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
-    "Cerebras": 0.292,
+    "Cerebras": 0.293,
     "Orca Router": 0.294
   },
   "historial": [
@@ -151,27 +151,6 @@
           "Cooldown activo (1h)"
         ],
         "requiereConfirmacion": []
-      }
-    },
-    {
-      "ts": "2026-12-19T21:54:19.844Z",
-      "accion": [
-        "mejorar_prompts"
-      ],
-      "resultado": {
-        "aplicadas": 0,
-        "detalle": [],
-        "requiereConfirmacion": [
-          {
-            "tipo": "mejorar_prompts",
-            "seguro": false,
-            "motivo": "prompts sin evolución en últimas 5 generaciones",
-            "archivo": "prompts.json",
-            "cambio": {
-              "generacion": 3
-            }
-          }
-        ]
       }
     }
   ]
