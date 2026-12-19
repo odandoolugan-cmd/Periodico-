@@ -34,9 +34,9 @@
     },
     "Orca Router": {
       "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 634,
-      "llamadas": 1
+      "fail": 2,
+      "latenciaTotal": 1253,
+      "llamadas": 2
     }
   },
   "pesos": {
@@ -136,70 +136,7 @@
         }
       ],
       "setun": null
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-19T18:39:15.961Z",
-      "agente": [
-        {
-          "tipo": "mejorar_prompts",
-          "motivo": "prompts sin evolución en últimas 5 generaciones",
-          "seguro": false,
-          "archivo": "prompts.json"
-        },
-        {
-          "tipo": "subir_umbral_setun",
-          "motivo": "Setun: estado +1 (creciente) → subir umbralCalidad a 0.80",
-          "seguro": false,
-          "archivo": "config_evolucion.json"
-        }
-      ],
-      "setun": {
-        "señales": [
-          1,
-          0,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          -1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0
-        ],
-        "suma": 10,
-        "estado": 1,
-        "tendencia": "Creciente"
-      }
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
-  "agente_setun": {
-    "señales": [
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      -1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0
-    ],
-    "suma": 10,
-    "estado": 1,
-    "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-19T18:39:15.961Z"
-  }
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
 }
