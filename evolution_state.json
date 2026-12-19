@@ -139,21 +139,44 @@
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
-  "agente_log": [
-    {
-      "ts": "2026-12-19T21:15:19.952Z",
-      "accion": [
-        "mejorar_prompts",
-        "subir_umbral_setun"
-      ],
-      "resultado": {
-        "aplicadas": 1,
-        "detalle": [
-          "❌ mejorar_prompts: Failed to fetch",
-          "✅ subir_umbral_setun: Setun: estado +1 (creciente) → subir umbralCalidad a 0.80"
-        ],
-        "requiereConfirmacion": []
-      }
-    }
-  ]
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "señales_ema": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "suma": 10,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-19T21:15:21.536Z"
+  }
 }
