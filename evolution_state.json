@@ -37,6 +37,12 @@
       "fail": 1,
       "latenciaTotal": 634,
       "llamadas": 1
+    },
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 524,
+      "llamadas": 1
     }
   },
   "pesos": {
@@ -45,7 +51,8 @@
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
     "Cerebras": 0.292,
-    "Orca Router": 0.294
+    "Orca Router": 0.294,
+    "OpenRouter": 0.295
   },
   "historial": [
     {
@@ -151,27 +158,6 @@
           "Cooldown activo (1h)"
         ],
         "requiereConfirmacion": []
-      }
-    },
-    {
-      "ts": "2026-12-19T21:48:08.414Z",
-      "accion": [
-        "mejorar_prompts"
-      ],
-      "resultado": {
-        "aplicadas": 0,
-        "detalle": [],
-        "requiereConfirmacion": [
-          {
-            "tipo": "mejorar_prompts",
-            "seguro": false,
-            "motivo": "prompts sin evolución en últimas 5 generaciones",
-            "archivo": "prompts.json",
-            "cambio": {
-              "generacion": 2
-            }
-          }
-        ]
       }
     }
   ]
