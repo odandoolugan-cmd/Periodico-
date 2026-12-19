@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 12,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -61,9 +61,18 @@
       "agente": []
     },
     {
-      "gen": 12,
-      "ts": "2026-12-19T00:25:57.998Z"
+      "gen": 11,
+      "ts": "2026-12-19T00:25:59.776Z",
+      "agente": [
+        {
+          "tipo": "subir_umbral_setun",
+          "motivo": "Setun: estado +1 (creciente) → subir umbralCalidad a 0.80",
+          "seguro": false,
+          "archivo": "config_evolucion.json"
+        }
+      ],
+      "setun": null
     }
   ],
-  "ultima_evolucion": "2026-12-19T00:25:57.998Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
 }
