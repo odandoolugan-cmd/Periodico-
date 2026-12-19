@@ -41,7 +41,7 @@
     "Google": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 10824,
+      "latenciaTotal": 11265,
       "llamadas": 1
     }
   },
@@ -52,7 +52,7 @@
     "Mistral AI": 0.779,
     "Cerebras": 0.291,
     "Orca Router": 0.294,
-    "Google": 0.192
+    "Google": 0.187
   },
   "historial": [
     {
