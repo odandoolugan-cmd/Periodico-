@@ -34,15 +34,9 @@
     },
     "Orca Router": {
       "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 634,
-      "llamadas": 1
-    },
-    "Google": {
-      "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 218,
-      "llamadas": 1
+      "fail": 2,
+      "latenciaTotal": 860,
+      "llamadas": 2
     }
   },
   "pesos": {
@@ -51,8 +45,7 @@
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.805,
     "Cerebras": 0.292,
-    "Orca Router": 0.294,
-    "Google": 0.298
+    "Orca Router": 0.296
   },
   "historial": [
     {
