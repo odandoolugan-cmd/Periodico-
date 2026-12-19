@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 12,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -112,9 +112,24 @@
       "setun": null
     },
     {
-      "gen": 12,
-      "ts": "2026-12-19T01:25:25.372Z"
+      "gen": 11,
+      "ts": "2026-12-19T01:25:32.085Z",
+      "agente": [
+        {
+          "tipo": "mejorar_prompts",
+          "motivo": "prompts sin evolución en últimas 5 generaciones",
+          "seguro": false,
+          "archivo": "prompts.json"
+        },
+        {
+          "tipo": "subir_umbral_setun",
+          "motivo": "Setun: estado +1 (creciente) → subir umbralCalidad a 0.80",
+          "seguro": false,
+          "archivo": "config_evolucion.json"
+        }
+      ],
+      "setun": null
     }
   ],
-  "ultima_evolucion": "2026-12-19T01:25:25.372Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
 }
