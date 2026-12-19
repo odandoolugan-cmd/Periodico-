@@ -31,6 +31,12 @@
       "fail": 1,
       "latenciaTotal": 854,
       "llamadas": 1
+    },
+    "Google": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 158,
+      "llamadas": 1
     }
   },
   "pesos": {
@@ -38,7 +44,8 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.779,
-    "Cerebras": 0.291
+    "Cerebras": 0.291,
+    "Google": 0.298
   },
   "historial": [
     {
@@ -95,25 +102,6 @@
     {
       "gen": 11,
       "ts": "2026-12-19T01:10:18.392Z",
-      "agente": [
-        {
-          "tipo": "mejorar_prompts",
-          "motivo": "prompts sin evolución en últimas 5 generaciones",
-          "seguro": false,
-          "archivo": "prompts.json"
-        },
-        {
-          "tipo": "subir_umbral_setun",
-          "motivo": "Setun: estado +1 (creciente) → subir umbralCalidad a 0.80",
-          "seguro": false,
-          "archivo": "config_evolucion.json"
-        }
-      ],
-      "setun": null
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-19T01:25:32.085Z",
       "agente": [
         {
           "tipo": "mejorar_prompts",
