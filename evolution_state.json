@@ -9,10 +9,10 @@
       "llamadas": 2
     },
     "Agent-Reach": {
-      "ok": 3,
+      "ok": 2,
       "fail": 0,
-      "latenciaTotal": 419728,
-      "llamadas": 3
+      "latenciaTotal": 49558,
+      "llamadas": 2
     },
     "Agent-Reach-Fallback": {
       "ok": 6,
@@ -41,7 +41,7 @@
   },
   "pesos": {
     "Pollinations": 0.252,
-    "Agent-Reach": 0.7,
+    "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
     "Cerebras": 0.292,
@@ -136,7 +136,87 @@
         }
       ],
       "setun": null
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-19T21:15:17.452Z",
+      "agente": [
+        {
+          "tipo": "mejorar_prompts",
+          "motivo": "prompts sin evolución en últimas 5 generaciones",
+          "seguro": false,
+          "archivo": "prompts.json"
+        },
+        {
+          "tipo": "subir_umbral_setun",
+          "motivo": "Setun: estado +1 (creciente) → subir umbralCalidad a 0.80",
+          "seguro": false,
+          "archivo": "config_evolucion.json"
+        }
+      ],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "suma": 10,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
+  "agente_log": [
+    {
+      "ts": "2026-12-19T21:15:17.530Z",
+      "accion": [
+        "mejorar_prompts",
+        "subir_umbral_setun"
+      ],
+      "resultado": {
+        "aplicadas": 1,
+        "detalle": [
+          "❌ mejorar_prompts: Failed to fetch",
+          "✅ subir_umbral_setun: Setun: estado +1 (creciente) → subir umbralCalidad a 0.80"
+        ],
+        "requiereConfirmacion": []
+      }
+    }
+  ],
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "suma": 10,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-19T21:15:17.452Z"
+  }
 }
