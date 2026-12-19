@@ -21,10 +21,10 @@
       "llamadas": 7
     },
     "Mistral AI": {
-      "ok": 7,
+      "ok": 6,
       "fail": 1,
-      "latenciaTotal": 135285,
-      "llamadas": 8
+      "latenciaTotal": 117486,
+      "llamadas": 7
     },
     "Cerebras": {
       "ok": 0,
@@ -43,7 +43,7 @@
     "Pollinations": 0.218,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.743,
+    "Mistral AI": 0.732,
     "Cerebras": 0.292,
     "Orca Router": 0.294
   },
@@ -136,6 +136,40 @@
         }
       ],
       "setun": null
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-19T21:53:58.087Z",
+      "agente": [
+        {
+          "tipo": "mejorar_prompts",
+          "motivo": "prompts sin evolución en últimas 5 generaciones",
+          "seguro": false,
+          "archivo": "prompts.json"
+        }
+      ],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "suma": 11,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
@@ -152,6 +186,42 @@
         ],
         "requiereConfirmacion": []
       }
+    },
+    {
+      "ts": "2026-12-19T21:53:58.435Z",
+      "accion": [
+        "mejorar_prompts"
+      ],
+      "resultado": {
+        "aplicadas": 0,
+        "detalle": [
+          "❌ mejorar_prompts: Failed to fetch"
+        ],
+        "requiereConfirmacion": []
+      }
     }
-  ]
+  ],
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "suma": 11,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-19T21:53:58.087Z"
+  }
 }
