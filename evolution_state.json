@@ -136,33 +136,6 @@
         }
       ],
       "setun": null
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-19T23:53:33.213Z",
-      "agente": [],
-      "setun": {
-        "señales": [
-          1,
-          0,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0
-        ],
-        "suma": 11,
-        "estado": 1,
-        "tendencia": "Creciente"
-      }
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
@@ -181,7 +154,7 @@
       }
     },
     {
-      "ts": "2026-12-19T23:53:33.284Z",
+      "ts": "2026-12-19T23:53:35.179Z",
       "accion": [],
       "resultado": {
         "aplicadas": 0,
@@ -189,28 +162,5 @@
         "requiereConfirmacion": []
       }
     }
-  ],
-  "agente_setun": {
-    "señales": [
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0
-    ],
-    "suma": 11,
-    "estado": 1,
-    "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-19T23:53:33.213Z"
-  }
+  ]
 }
