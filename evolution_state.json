@@ -4,9 +4,9 @@
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
-      "fail": 3,
-      "latenciaTotal": 12841,
-      "llamadas": 3
+      "fail": 2,
+      "latenciaTotal": 9598,
+      "llamadas": 2
     },
     "Agent-Reach": {
       "ok": 2,
@@ -21,16 +21,16 @@
       "llamadas": 5
     },
     "Mistral AI": {
-      "ok": 4,
+      "ok": 5,
       "fail": 0,
-      "latenciaTotal": 87926,
-      "llamadas": 4
+      "latenciaTotal": 101761,
+      "llamadas": 5
     },
     "Cerebras": {
       "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 854,
-      "llamadas": 1
+      "fail": 2,
+      "latenciaTotal": 1597,
+      "llamadas": 2
     },
     "Orca Router": {
       "ok": 0,
@@ -40,11 +40,11 @@
     }
   },
   "pesos": {
-    "Pollinations": 0.257,
+    "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.78,
-    "Cerebras": 0.291,
+    "Mistral AI": 0.796,
+    "Cerebras": 0.292,
     "Orca Router": 0.294
   },
   "historial": [
