@@ -1,1 +1,9 @@
-{"version":1,"umbralCalidad":0.75,"maxPalabras":600,"proveedoresPrioritarios":["Mistral AI","OpenRouter"]}
+{
+  "version": 1,
+  "umbralCalidad": 0.8,
+  "maxPalabras": 600,
+  "proveedoresPrioritarios": [
+    "Mistral AI",
+    "OpenRouter"
+  ]
+}
