@@ -35,7 +35,7 @@
     "Orca Router": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 272,
+      "latenciaTotal": 279,
       "llamadas": 1
     }
   },
