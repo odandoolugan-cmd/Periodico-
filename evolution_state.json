@@ -136,7 +136,79 @@
         }
       ],
       "setun": null
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-19T21:16:10.406Z",
+      "agente": [
+        {
+          "tipo": "mejorar_prompts",
+          "motivo": "prompts sin evolución en últimas 5 generaciones",
+          "seguro": false,
+          "archivo": "prompts.json"
+        }
+      ],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "suma": 11,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z"
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
+  "agente_log": [
+    {
+      "ts": "2026-12-19T21:16:10.447Z",
+      "accion": [
+        "mejorar_prompts"
+      ],
+      "resultado": {
+        "aplicadas": 0,
+        "detalle": [
+          "Cooldown activo (1h)"
+        ],
+        "requiereConfirmacion": []
+      }
+    }
+  ],
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "suma": 11,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-19T21:16:10.406Z"
+  }
 }
