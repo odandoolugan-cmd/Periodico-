@@ -32,10 +32,10 @@
       "latenciaTotal": 854,
       "llamadas": 1
     },
-    "Orca Router": {
+    "OpenRouter": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 268,
+      "latenciaTotal": 250,
       "llamadas": 1
     }
   },
@@ -45,7 +45,7 @@
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.779,
     "Cerebras": 0.291,
-    "Orca Router": 0.297
+    "OpenRouter": 0.297
   },
   "historial": [
     {
