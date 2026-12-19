@@ -190,7 +190,7 @@
             .tool-btn-big { padding: 6px 12px; font-size: 0.7rem; }
         }
     </style>
-<script src="https://cdn.jsdelivr.net/gh/odandoolugan-cmd/odandoolugan-cmd.github.io@bb40407/evo-global.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/odandoolugan-cmd/odandoolugan-cmd.github.io@e5d73d7/evo-global.js"></script>
 </head>
 <body>
 <div class="normal-mode" id="normalMode">
@@ -1808,7 +1808,7 @@ document.addEventListener('DOMContentLoaded', () => {
     plan.acciones.forEach((a, i) => { msg += `${i+1}. [${a.seguro ? 'AUTO' : 'CONFIRMAR'}] ${a.tipo}: ${a.motivo}\n`; });
     if (plan.acciones.length === 0) msg += '   (nada que cambiar)';
     if (!confirm(msg + '\n\n¿Ejecutar las acciones AUTO y pedir confirmación para las demás?')) return;
-    const res = await EvoGlobal.agenteCiclo({ auto: true });
+    const res = await EvoGlobal.agenteCiclo({ auto: false }); // aplicar CONFIRMAR tras confirmación del usuario
     let msg2 = '✅ Aplicadas: ' + res.resultado.aplicadas + '\n\n';
     msg2 += res.resultado.detalle.join('\n') + '\n\n';
     if (res.resultado.requiereConfirmacion && res.resultado.requiereConfirmacion.length > 0) {
