@@ -21,10 +21,10 @@
       "llamadas": 5
     },
     "Mistral AI": {
-      "ok": 5,
+      "ok": 6,
       "fail": 0,
-      "latenciaTotal": 101761,
-      "llamadas": 5
+      "latenciaTotal": 117133,
+      "llamadas": 6
     },
     "Cerebras": {
       "ok": 0,
@@ -43,7 +43,7 @@
     "Pollinations": 0.252,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.796,
+    "Mistral AI": 0.805,
     "Cerebras": 0.292,
     "Orca Router": 0.294
   },
