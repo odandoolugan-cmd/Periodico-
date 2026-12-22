@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generacion": 11,
+  "generacion": 12,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
-      "fail": 4,
-      "latenciaTotal": 30457,
-      "llamadas": 4
+      "fail": 3,
+      "latenciaTotal": 24456,
+      "llamadas": 3
     },
     "Agent-Reach": {
       "ok": 2,
@@ -40,7 +40,7 @@
     }
   },
   "pesos": {
-    "Pollinations": 0.224,
+    "Pollinations": 0.218,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
@@ -163,9 +163,13 @@
         "estado": 1,
         "tendencia": "Creciente"
       }
+    },
+    {
+      "gen": 12,
+      "ts": "2026-12-22T03:03:56.402Z"
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
+  "ultima_evolucion": "2026-12-22T03:03:56.402Z",
   "agente_log": [
     {
       "ts": "2026-12-19T21:16:12.160Z",
