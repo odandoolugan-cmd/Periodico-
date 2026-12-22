@@ -15,10 +15,10 @@
       "llamadas": 2
     },
     "Agent-Reach-Fallback": {
-      "ok": 9,
+      "ok": 8,
       "fail": 0,
       "latenciaTotal": 0,
-      "llamadas": 9
+      "llamadas": 8
     },
     "Mistral AI": {
       "ok": 6,
@@ -136,6 +136,33 @@
         }
       ],
       "setun": null
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-22T00:34:31.487Z",
+      "agente": [],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "suma": 11,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
@@ -161,6 +188,38 @@
         "detalle": [],
         "requiereConfirmacion": []
       }
+    },
+    {
+      "ts": "2026-12-22T00:34:31.524Z",
+      "accion": [],
+      "resultado": {
+        "aplicadas": 0,
+        "detalle": [],
+        "requiereConfirmacion": []
+      }
     }
-  ]
+  ],
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "suma": 11,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-22T00:34:31.487Z"
+  }
 }
