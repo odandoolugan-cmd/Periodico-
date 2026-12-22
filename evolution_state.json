@@ -37,6 +37,12 @@
       "fail": 1,
       "latenciaTotal": 634,
       "llamadas": 1
+    },
+    "OpenRouter": {
+      "ok": 0,
+      "fail": 1,
+      "latenciaTotal": 246,
+      "llamadas": 1
     }
   },
   "pesos": {
@@ -45,7 +51,8 @@
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
     "Cerebras": 0.293,
-    "Orca Router": 0.294
+    "Orca Router": 0.294,
+    "OpenRouter": 0.298
   },
   "historial": [
     {
@@ -163,33 +170,6 @@
         "estado": 1,
         "tendencia": "Creciente"
       }
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-22T01:02:59.547Z",
-      "agente": [],
-      "setun": {
-        "señales": [
-          1,
-          0,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          0,
-          1,
-          0
-        ],
-        "suma": 10,
-        "estado": 1,
-        "tendencia": "Creciente"
-      }
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
@@ -224,15 +204,6 @@
         "detalle": [],
         "requiereConfirmacion": []
       }
-    },
-    {
-      "ts": "2026-12-22T01:02:59.598Z",
-      "accion": [],
-      "resultado": {
-        "aplicadas": 0,
-        "detalle": [],
-        "requiereConfirmacion": []
-      }
     }
   ],
   "agente_setun": {
@@ -249,13 +220,13 @@
       1,
       1,
       1,
-      0,
+      1,
       1,
       0
     ],
-    "suma": 10,
+    "suma": 11,
     "estado": 1,
     "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-22T01:02:59.547Z"
+    "ultima_ejecucion": "2026-12-22T00:34:31.487Z"
   }
 }
