@@ -4,9 +4,9 @@
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
-      "fail": 4,
-      "latenciaTotal": 30953,
-      "llamadas": 4
+      "fail": 3,
+      "latenciaTotal": 24456,
+      "llamadas": 3
     },
     "Agent-Reach": {
       "ok": 2,
@@ -40,7 +40,7 @@
     }
   },
   "pesos": {
-    "Pollinations": 0.223,
+    "Pollinations": 0.218,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
@@ -163,6 +163,33 @@
         "estado": 1,
         "tendencia": "Creciente"
       }
+    },
+    {
+      "gen": 11,
+      "ts": "2026-12-22T03:00:13.819Z",
+      "agente": [],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "suma": 10,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
@@ -197,6 +224,15 @@
         "detalle": [],
         "requiereConfirmacion": []
       }
+    },
+    {
+      "ts": "2026-12-22T03:00:13.887Z",
+      "accion": [],
+      "resultado": {
+        "aplicadas": 0,
+        "detalle": [],
+        "requiereConfirmacion": []
+      }
     }
   ],
   "agente_setun": {
@@ -213,13 +249,13 @@
       1,
       1,
       1,
-      1,
+      0,
       1,
       0
     ],
-    "suma": 11,
+    "suma": 10,
     "estado": 1,
     "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-22T00:34:31.487Z"
+    "ultima_ejecucion": "2026-12-22T03:00:13.819Z"
   }
 }
