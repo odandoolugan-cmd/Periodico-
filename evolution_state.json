@@ -34,9 +34,9 @@
     },
     "Orca Router": {
       "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 634,
-      "llamadas": 1
+      "fail": 2,
+      "latenciaTotal": 1232,
+      "llamadas": 2
     }
   },
   "pesos": {
@@ -163,33 +163,6 @@
         "estado": 1,
         "tendencia": "Creciente"
       }
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-22T02:59:35.980Z",
-      "agente": [],
-      "setun": {
-        "señales": [
-          1,
-          0,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          0,
-          1,
-          0
-        ],
-        "suma": 10,
-        "estado": 1,
-        "tendencia": "Creciente"
-      }
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
@@ -224,15 +197,6 @@
         "detalle": [],
         "requiereConfirmacion": []
       }
-    },
-    {
-      "ts": "2026-12-22T02:59:36.034Z",
-      "accion": [],
-      "resultado": {
-        "aplicadas": 0,
-        "detalle": [],
-        "requiereConfirmacion": []
-      }
     }
   ],
   "agente_setun": {
@@ -249,13 +213,13 @@
       1,
       1,
       1,
-      0,
+      1,
       1,
       0
     ],
-    "suma": 10,
+    "suma": 11,
     "estado": 1,
     "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-22T02:59:35.980Z"
+    "ultima_ejecucion": "2026-12-22T00:34:31.487Z"
   }
 }
