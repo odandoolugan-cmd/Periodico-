@@ -22,9 +22,9 @@
     },
     "Mistral AI": {
       "ok": 6,
-      "fail": 1,
-      "latenciaTotal": 117486,
-      "llamadas": 7
+      "fail": 2,
+      "latenciaTotal": 117742,
+      "llamadas": 8
     },
     "Cerebras": {
       "ok": 0,
@@ -43,7 +43,7 @@
     "Pollinations": 0.218,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.732,
+    "Mistral AI": 0.678,
     "Cerebras": 0.293,
     "Orca Router": 0.294
   },
@@ -217,33 +217,6 @@
         "estado": 1,
         "tendencia": "Creciente"
       }
-    },
-    {
-      "gen": 11,
-      "ts": "2026-12-22T05:22:13.800Z",
-      "agente": [],
-      "setun": {
-        "señales": [
-          1,
-          0,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          0,
-          1,
-          0
-        ],
-        "suma": 10,
-        "estado": 1,
-        "tendencia": "Creciente"
-      }
     }
   ],
   "ultima_evolucion": "2026-12-17T05:16:29.644Z",
@@ -296,15 +269,6 @@
         "detalle": [],
         "requiereConfirmacion": []
       }
-    },
-    {
-      "ts": "2026-12-22T05:22:13.860Z",
-      "accion": [],
-      "resultado": {
-        "aplicadas": 0,
-        "detalle": [],
-        "requiereConfirmacion": []
-      }
     }
   ],
   "agente_setun": {
@@ -328,6 +292,6 @@
     "suma": 10,
     "estado": 1,
     "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-22T05:22:13.800Z"
+    "ultima_ejecucion": "2026-12-22T05:16:39.267Z"
   }
 }
