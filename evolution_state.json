@@ -29,7 +29,7 @@
     "Cerebras": {
       "ok": 0,
       "fail": 4,
-      "latenciaTotal": 2516,
+      "latenciaTotal": 2497,
       "llamadas": 4
     },
     "Orca Router": {
