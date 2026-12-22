@@ -41,7 +41,7 @@
     "OpenRouter": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 324,
+      "latenciaTotal": 312,
       "llamadas": 1
     }
   },
