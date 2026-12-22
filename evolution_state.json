@@ -23,7 +23,7 @@
     "Mistral AI": {
       "ok": 6,
       "fail": 2,
-      "latenciaTotal": 118547,
+      "latenciaTotal": 118563,
       "llamadas": 8
     },
     "Cerebras": {
