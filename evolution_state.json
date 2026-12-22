@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 12,
+  "generacion": 11,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -219,11 +219,34 @@
       }
     },
     {
-      "gen": 12,
-      "ts": "2026-12-22T05:22:11.715Z"
+      "gen": 11,
+      "ts": "2026-12-22T05:22:13.800Z",
+      "agente": [],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "suma": 10,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
   ],
-  "ultima_evolucion": "2026-12-22T05:22:11.715Z",
+  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
   "agente_log": [
     {
       "ts": "2026-12-19T21:16:12.160Z",
@@ -273,6 +296,15 @@
         "detalle": [],
         "requiereConfirmacion": []
       }
+    },
+    {
+      "ts": "2026-12-22T05:22:13.860Z",
+      "accion": [],
+      "resultado": {
+        "aplicadas": 0,
+        "detalle": [],
+        "requiereConfirmacion": []
+      }
     }
   ],
   "agente_setun": {
@@ -296,6 +328,6 @@
     "suma": 10,
     "estado": 1,
     "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-22T05:16:39.267Z"
+    "ultima_ejecucion": "2026-12-22T05:22:13.800Z"
   }
 }
