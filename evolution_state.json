@@ -38,10 +38,10 @@
       "latenciaTotal": 634,
       "llamadas": 1
     },
-    "OpenRouter": {
+    "Z.ai": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 776,
+      "latenciaTotal": 863,
       "llamadas": 1
     }
   },
@@ -52,7 +52,7 @@
     "Mistral AI": 0.732,
     "Cerebras": 0.293,
     "Orca Router": 0.294,
-    "OpenRouter": 0.292
+    "Z.ai": 0.291
   },
   "historial": [
     {
