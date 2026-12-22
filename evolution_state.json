@@ -29,7 +29,7 @@
     "Cerebras": {
       "ok": 0,
       "fail": 4,
-      "latenciaTotal": 2847,
+      "latenciaTotal": 3068,
       "llamadas": 4
     },
     "Orca Router": {
@@ -44,7 +44,7 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.732,
-    "Cerebras": 0.293,
+    "Cerebras": 0.292,
     "Orca Router": 0.294
   },
   "historial": [
