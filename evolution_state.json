@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generacion": 2,
-  "ultima_evolucion": "2026-12-23T18:18:56.350Z",
+  "generacion": 1,
+  "ultima_evolucion": "2026-12-23T11:05:34.569Z",
   "proveedor_stats": {},
   "pesos": {},
   "historial": [
@@ -10,8 +10,65 @@
       "ts": "2026-12-23T11:05:34.569Z"
     },
     {
-      "gen": 2,
-      "ts": "2026-12-23T18:18:56.350Z"
+      "gen": 1,
+      "ts": "2026-12-23T18:18:59.481Z",
+      "agente": [],
+      "setun": {
+        "señales": [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "suma": 3,
+        "estado": 1,
+        "tendencia": "Creciente"
+      }
     }
-  ]
+  ],
+  "agente_log": [
+    {
+      "ts": "2026-12-23T18:18:59.521Z",
+      "accion": [],
+      "resultado": {
+        "aplicadas": 0,
+        "detalle": [],
+        "requiereConfirmacion": []
+      }
+    }
+  ],
+  "agente_setun": {
+    "señales": [
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "suma": 3,
+    "estado": 1,
+    "tendencia": "Creciente",
+    "ultima_ejecucion": "2026-12-23T18:18:59.481Z"
+  }
 }
