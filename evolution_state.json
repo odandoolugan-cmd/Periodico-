@@ -34,15 +34,15 @@
     },
     "Orca Router": {
       "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 634,
-      "llamadas": 1
+      "fail": 2,
+      "latenciaTotal": 1138,
+      "llamadas": 2
     },
     "OpenRouter": {
       "ok": 0,
-      "fail": 2,
-      "latenciaTotal": 2134,
-      "llamadas": 2
+      "fail": 1,
+      "latenciaTotal": 1910,
+      "llamadas": 1
     }
   },
   "pesos": {
@@ -52,7 +52,7 @@
     "Mistral AI": 0.745,
     "Cerebras": 0.292,
     "Orca Router": 0.294,
-    "OpenRouter": 0.289
+    "OpenRouter": 0.281
   },
   "historial": [
     {
