@@ -22,15 +22,15 @@
     },
     "Mistral AI": {
       "ok": 8,
-      "fail": 2,
-      "latenciaTotal": 160096,
-      "llamadas": 10
+      "fail": 1,
+      "latenciaTotal": 159706,
+      "llamadas": 9
     },
     "Cerebras": {
       "ok": 0,
-      "fail": 4,
-      "latenciaTotal": 3056,
-      "llamadas": 4
+      "fail": 5,
+      "latenciaTotal": 3415,
+      "llamadas": 5
     },
     "Orca Router": {
       "ok": 0,
@@ -43,8 +43,8 @@
     "Pollinations": 0.218,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
-    "Mistral AI": 0.7,
-    "Cerebras": 0.292,
+    "Mistral AI": 0.745,
+    "Cerebras": 0.293,
     "Orca Router": 0.294
   },
   "historial": [
