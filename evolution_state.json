@@ -15,10 +15,10 @@
       "llamadas": 2
     },
     "Agent-Reach-Fallback": {
-      "ok": 15,
+      "ok": 16,
       "fail": 0,
       "latenciaTotal": 0,
-      "llamadas": 15
+      "llamadas": 16
     },
     "Mistral AI": {
       "ok": 8,
@@ -404,26 +404,9 @@
       1,
       0
     ],
-    "señales_ema": [
-      1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0,
-      1,
-      0
-    ],
     "suma": 10,
     "estado": 1,
     "tendencia": "Creciente",
-    "ultima_ejecucion": "2026-12-23T04:03:14.357Z"
+    "ultima_ejecucion": "2026-12-22T21:43:33.875Z"
   }
 }
