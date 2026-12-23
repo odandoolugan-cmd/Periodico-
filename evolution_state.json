@@ -28,9 +28,9 @@
     },
     "Cerebras": {
       "ok": 0,
-      "fail": 5,
-      "latenciaTotal": 3290,
-      "llamadas": 5
+      "fail": 4,
+      "latenciaTotal": 3056,
+      "llamadas": 4
     },
     "Orca Router": {
       "ok": 0,
@@ -40,9 +40,9 @@
     },
     "OpenRouter": {
       "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 1910,
-      "llamadas": 1
+      "fail": 2,
+      "latenciaTotal": 2097,
+      "llamadas": 2
     }
   },
   "pesos": {
@@ -50,9 +50,9 @@
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.745,
-    "Cerebras": 0.293,
+    "Cerebras": 0.292,
     "Orca Router": 0.294,
-    "OpenRouter": 0.281
+    "OpenRouter": 0.29
   },
   "historial": [
     {
