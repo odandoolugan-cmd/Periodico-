@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generacion": 11,
+  "generacion": 12,
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
@@ -298,9 +298,13 @@
         "estado": 1,
         "tendencia": "Creciente"
       }
+    },
+    {
+      "gen": 12,
+      "ts": "2026-12-23T01:27:25.976Z"
     }
   ],
-  "ultima_evolucion": "2026-12-17T05:16:29.644Z",
+  "ultima_evolucion": "2026-12-23T01:27:25.976Z",
   "agente_log": [
     {
       "ts": "2026-12-19T21:16:12.160Z",
