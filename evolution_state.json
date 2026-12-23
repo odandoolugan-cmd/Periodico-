@@ -4,9 +4,9 @@
   "proveedor_stats": {
     "Pollinations": {
       "ok": 0,
-      "fail": 4,
-      "latenciaTotal": 25266,
-      "llamadas": 4
+      "fail": 3,
+      "latenciaTotal": 24456,
+      "llamadas": 3
     },
     "Agent-Reach": {
       "ok": 2,
@@ -34,18 +34,18 @@
     },
     "Orca Router": {
       "ok": 0,
-      "fail": 1,
-      "latenciaTotal": 634,
-      "llamadas": 1
+      "fail": 2,
+      "latenciaTotal": 946,
+      "llamadas": 2
     }
   },
   "pesos": {
-    "Pollinations": 0.237,
+    "Pollinations": 0.218,
     "Agent-Reach": 0.752,
     "Agent-Reach-Fallback": 1,
     "Mistral AI": 0.745,
     "Cerebras": 0.292,
-    "Orca Router": 0.294
+    "Orca Router": 0.295
   },
   "historial": [
     {
