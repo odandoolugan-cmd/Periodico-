@@ -44,10 +44,10 @@
       "latenciaTotal": 1910,
       "llamadas": 1
     },
-    "Z.ai": {
+    "Google": {
       "ok": 0,
       "fail": 1,
-      "latenciaTotal": 369,
+      "latenciaTotal": 406,
       "llamadas": 1
     }
   },
@@ -59,7 +59,7 @@
     "Cerebras": 0.292,
     "Orca Router": 0.294,
     "OpenRouter": 0.281,
-    "Z.ai": 0.296
+    "Google": 0.296
   },
   "historial": [
     {
