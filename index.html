@@ -1496,6 +1496,10 @@ EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`}`;
             document.getElementById('faseInfo').textContent = `✅ Completado en ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.proveedor}`;
             showToast(`✅ ${r.proveedor} · ${noticias.length} noticias · ${((Date.now() - t0) / 1000).toFixed(1)}s`);
             Diagnostico.log(`✅ ANÁLISIS COMPLETADO en ${((Date.now() - t0) / 1000).toFixed(1)}s`, 'ok');
+            // Guardar análisis en Vectorize (RAG)
+            if (window.EvoGlobal && typeof EvoGlobal.ragIndex === 'function') {
+              try { await EvoGlobal.ragIndex(textoLimpio, 'analisis_' + Date.now()); } catch (e) {}
+            }
             return r;
         } catch (e) {
             throw e;
@@ -1508,9 +1512,33 @@ EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`}`;
         Diagnostico.log(`IA falló o timeout (${e.message})`, 'error');
         Diagnostico.log('🧠 Activando FALLBACK IA INTELIGENTE…', 'warn');
 
-
-        document.getElementById('faseInfo').textContent = '🧠 Fallback IA: rehumanizando con Datamuse + LanguageTool…';
-        oc.innerHTML = '<div class="spinner"></div><div class="loading-text">🧠 Fallback IA activo: rehumanizando…</div>';
+        // Intentar RAG primero (si hay análisis en Vectorize)
+        let ragUsado = false;
+        let ragRespuesta = null;
+        if (window.EvoGlobal && typeof EvoGlobal.ragQuery === 'function') {
+          try {
+            const temaRAG = (typeof temaAuto !== 'undefined' && temaAuto) ? temaAuto : 'Ecuador';
+            const rag = await EvoGlobal.ragQuery('¿Cuál es la situación de ' + temaRAG + ' en 2026?');
+            if (rag && rag.respuesta) {
+              ragRespuesta = rag.respuesta;
+              oc.innerHTML = `<div style="white-space:pre-wrap;">${rag.respuesta}</div>`;
+              actualizarAnalisisAutomatico(rag.respuesta);
+              core403M.registrar('rag-' + Date.now());
+              meta.textContent = `🧬 RAG (Vectorize) · ${rag.matches} matches · ${((Date.now() - t0) / 1000).toFixed(1)}s`;
+              document.getElementById('faseInfo').textContent = `🧬 RAG · ${rag.matches} matches · ${((Date.now() - t0) / 1000).toFixed(1)}s`;
+              showToast(`🧬 RAG · ${rag.matches} matches`, true);
+              Diagnostico.log(`✅ RAG: respuesta con contexto (${rag.matches} matches)`, 'ok');
+              ragUsado = true;
+              if (typeof EvoGlobal.ragIndex === 'function') {
+                try { await EvoGlobal.ragIndex(rag.respuesta, 'analisis_' + Date.now()); } catch (e) {}
+              }
+            }
+          } catch (e) {}
+        }
+        if (!ragUsado) {
+          document.getElementById('faseInfo').textContent = '🧠 Fallback IA: rehumanizando con Datamuse + LanguageTool…';
+          oc.innerHTML = '<div class="spinner"></div><div class="loading-text">🧠 Fallback IA activo: rehumanizando…</div>';
+        }
         
         let noticias = todasNoticias;
         if (!noticias || noticias.length === 0) {
@@ -1547,6 +1575,10 @@ EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`}`;
         if (fallback) {
             oc.innerHTML = `<div style="white-space:pre-wrap;">${fallback}</div>`;
             actualizarAnalisisAutomatico(fallback);
+            // Guardar análisis del fallback en Vectorize (RAG)
+            if (window.EvoGlobal && typeof EvoGlobal.ragIndex === 'function') {
+              try { await EvoGlobal.ragIndex(fallback, 'analisis_' + Date.now()); } catch (e) {}
+            }
             core403M.registrar('fallback-' + Date.now());
             const fbStats = FallbackIA.getStats();
             meta.textContent = `🧠 Fallback IA · ${noticias.length} fuentes · ${fbStats.sinonimos} sinónimos · ${fbStats.correcciones} correcciones · ${((Date.now() - t0) / 1000).toFixed(1)}s`;
