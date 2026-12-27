@@ -1032,6 +1032,16 @@ function actualizarAnalisisAutomatico(texto) {
 // 🧹 FALLBACK INTELIGENTE — Filtro + Relevancia (Noticias)
 // ============================================
 
+// Parsear fecha en formato DD/MM/YYYY (es-ES) o ISO o timestamp
+function parseFechaES(f) {
+    if (typeof f === 'number') return f * 1000;
+    if (typeof f !== 'string') return NaN;
+    const m = f.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (m) return new Date(parseInt(m[3],10), parseInt(m[2],10)-1, parseInt(m[1],10)).getTime();
+    const ts = Date.parse(f);
+    return isNaN(ts) ? NaN : ts;
+}
+
 // Filtrar noticias basura
 function filtrarNoticiasBasura(noticias) {
     // 🧠 Capa Setun: evaluar cada noticia con 15 señales ternarias
@@ -1061,6 +1071,34 @@ function filtrarNoticiasBasura(noticias) {
         noticias = noticias.filter(n => setunFiltrar(n));
         if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
             Diagnostico.log(`🧠 Setun filtro: ${noticias.length} noticias tras filtro ternario`, 'ok');
+        }
+    }
+
+    // 🕒 Filtro de antigüedad: descartar > 72h (parseando DD/MM/YYYY correctamente)
+    const ahora = Date.now();
+    const noticiasConFecha = noticias.filter(n => n.fecha || n.publishedAt || n.pubDate || n.created_at_i);
+    if (noticiasConFecha.length > 0) {
+        const recientes = noticias.filter(n => {
+            const f = n.fecha || n.publishedAt || n.pubDate || n.created_at_i;
+            if (!f) return true;
+            const ts = parseFechaES(f);
+            if (isNaN(ts)) return true;
+            return (ahora - ts) <= 72 * 60 * 60 * 1000;
+        });
+        if (recientes.length >= 5) {
+            noticias = recientes;
+            if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
+                Diagnostico.log(`🕒 Filtro antigüedad: ${noticias.length} noticias ≤72h`, 'ok');
+            }
+        } else {
+            const semana = noticias.filter(n => {
+                const f = n.fecha || n.publishedAt || n.pubDate || n.created_at_i;
+                if (!f) return true;
+                const ts = parseFechaES(f);
+                if (isNaN(ts)) return true;
+                return (ahora - ts) <= 7 * 24 * 60 * 60 * 1000;
+            });
+            if (semana.length >= 3) noticias = semana;
         }
     }
 
