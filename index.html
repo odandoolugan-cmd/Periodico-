@@ -601,7 +601,35 @@ function mejorarLegibilidad(t) {
         'municipio': 'ayuntamiento', 'comunidad': 'grupo', 'sociedad': 'gente',
         'economía': 'economía', 'mercado': 'mercado', 'industria': 'industria',
         'comercio': 'comercio', 'exportación': 'venta', 'importación': 'compra',
-        'producción': 'fabricación', 'distribución': 'reparto', 'consumo': 'gasto'
+        'producción': 'fabricación', 'distribución': 'reparto', 'consumo': 'gasto',
+        'hidroeléctricas': 'eléctricas', 'racionamientos': 'cortes', 'fragmentación': 'división',
+        'incumbencia': 'presencia', 'estructurales': 'de fondo', 'internacionales': 'globales',
+        'económicas': 'económicas', 'políticas': 'políticas', 'sociales': 'sociales',
+        'tecnológicas': 'técnicas', 'ambientales': 'verdes', 'energéticas': 'de energía',
+        'financieras': 'de dinero', 'comerciales': 'de comercio', 'industriales': 'de fábrica',
+        'agrícolas': 'del campo', 'mineras': 'de minas', 'petroleras': 'de petróleo',
+        'gubernamentales': 'del gobierno', 'institucionales': 'de instituciones',
+        'organizaciones': 'grupos', 'implementaciones': 'puestas en marcha',
+        'administraciones': 'gestiones', 'transformaciones': 'cambios',
+        'participaciones': 'papeles', 'colaboraciones': 'ayudas',
+        'investigaciones': 'estudios', 'informaciones': 'datos',
+        'comunicaciones': 'avisos', 'responsabilidades': 'deberes',
+        'sostenibilidades': 'equilibrios', 'vulnerabilidades': 'debilidades',
+        'productividades': 'rendimientos', 'competitividades': 'capacidades',
+        'gobernabilidades': 'gobiernos', 'financiamientos': 'fondos',
+        'presupuestos': 'gastos', 'crecimientos': 'avances',
+        'desarrollos': 'progresos', 'estabilidades': 'calmas',
+        'seguridades': 'amparos', 'ciudadanías': 'gentes',
+        'delincuencias': 'crímenes', 'criminalidades': 'crímenes',
+        'inseguridades': 'miedos', 'violencias': 'agresiones',
+        'poblaciones': 'gentes', 'territorios': 'zonas',
+        'regiones': 'zonas', 'provincias': 'zonas',
+        'municipios': 'ayuntamientos', 'comunidades': 'grupos',
+        'sociedades': 'gentes', 'economías': 'economías',
+        'mercados': 'mercados', 'industrias': 'industrias',
+        'comercios': 'comercios', 'exportaciones': 'ventas',
+        'importaciones': 'compras', 'producciones': 'fabricaciones',
+        'distribuciones': 'repartos', 'consumos': 'gastos'
     };
     for (const [largo, corto] of Object.entries(sinonimos)) {
         out = out.replace(new RegExp('\\b' + largo + '\\b', 'gi'), corto);
@@ -609,13 +637,13 @@ function mejorarLegibilidad(t) {
     const oraciones = out.split(/(?<=[.!?])\s+/);
     const nuevas = oraciones.map(or => {
         const palabras = or.split(/\s+/).filter(Boolean);
-        if (palabras.length <= 20) return or;
+        if (palabras.length <= 15) return or;
         const partes = or.split(/,\s+/);
         const resultado = [];
         let actual = [];
         for (const parte of partes) {
             const nPal = parte.split(/\s+/).filter(Boolean).length;
-            if (actual.length + nPal > 20 && actual.length > 0) {
+            if (actual.length + nPal > 15 && actual.length > 0) {
                 resultado.push(actual.join(', '));
                 actual = [parte];
             } else {
