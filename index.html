@@ -574,6 +574,60 @@ class RustWASM {
         };
     }
 }
+
+// Parche C2: función global mejorarLegibilidad
+function mejorarLegibilidad(t) {
+    if (!t) return t;
+    let out = t;
+    const sinonimos = {
+        'aproximadamente': 'casi', 'posteriormente': 'luego', 'anteriormente': 'antes',
+        'considerablemente': 'mucho', 'significativamente': 'bastante', 'principalmente': 'sobre todo',
+        'específicamente': 'en concreto', 'particularmente': 'en especial', 'actualmente': 'hoy',
+        'adicionalmente': 'además', 'consecuentemente': 'por eso', 'eventualmente': 'al final',
+        'indudablemente': 'sin duda', 'probablemente': 'quizá', 'posiblemente': 'tal vez',
+        'fundamentalmente': 'en esencia', 'estructuralmente': 'de fondo', 'internacionalmente': 'en el mundo',
+        'económicamente': 'en lo económico', 'políticamente': 'en lo político',
+        'gubernamental': 'del gobierno', 'institucional': 'de las instituciones',
+        'organización': 'grupo', 'implementación': 'puesta en marcha', 'administración': 'gestión',
+        'transformación': 'cambio', 'participación': 'papel', 'colaboración': 'ayuda',
+        'investigación': 'estudio', 'información': 'datos', 'comunicación': 'aviso',
+        'responsabilidad': 'deber', 'sostenibilidad': 'equilibrio', 'vulnerabilidad': 'debilidad',
+        'productividad': 'rendimiento', 'competitividad': 'capacidad', 'gobernabilidad': 'gobierno',
+        'financiamiento': 'fondos', 'financiación': 'fondos', 'presupuesto': 'gasto',
+        'crecimiento': 'avance', 'desarrollo': 'progreso', 'estabilidad': 'calma',
+        'seguridad': 'amparo', 'ciudadanía': 'gente', 'delincuencia': 'crimen',
+        'criminalidad': 'crimen', 'inseguridad': 'miedo', 'violencia': 'agresión',
+        'población': 'gente', 'territorio': 'zona', 'región': 'zona', 'provincia': 'zona',
+        'municipio': 'ayuntamiento', 'comunidad': 'grupo', 'sociedad': 'gente',
+        'economía': 'economía', 'mercado': 'mercado', 'industria': 'industria',
+        'comercio': 'comercio', 'exportación': 'venta', 'importación': 'compra',
+        'producción': 'fabricación', 'distribución': 'reparto', 'consumo': 'gasto'
+    };
+    for (const [largo, corto] of Object.entries(sinonimos)) {
+        out = out.replace(new RegExp('\\b' + largo + '\\b', 'gi'), corto);
+    }
+    const oraciones = out.split(/(?<=[.!?])\s+/);
+    const nuevas = oraciones.map(or => {
+        const palabras = or.split(/\s+/).filter(Boolean);
+        if (palabras.length <= 20) return or;
+        const partes = or.split(/,\s+/);
+        const resultado = [];
+        let actual = [];
+        for (const parte of partes) {
+            const nPal = parte.split(/\s+/).filter(Boolean).length;
+            if (actual.length + nPal > 20 && actual.length > 0) {
+                resultado.push(actual.join(', '));
+                actual = [parte];
+            } else {
+                actual.push(parte);
+            }
+        }
+        if (actual.length > 0) resultado.push(actual.join(', '));
+        return resultado.join('. ');
+    });
+    return nuevas.join(' ');
+}
+
 const rustWASM = new RustWASM();
 window.rustWASM = rustWASM;
 
@@ -583,61 +637,6 @@ window.rustWASM = rustWASM;
 const FallbackIA = {
     stats: { datamuse: 0, wordnik: 0, languagetool: 0, rehumanizaciones: 0, correcciones: 0, sinonimos: 0 },
 
-    // Parche C: mejorar legibilidad (dividir oraciones largas + sustituir palabras largas)
-    mejorarLegibilidad(t) {
-        if (!t) return t;
-        let out = t;
-        // 1) Sustituir palabras largas por sinónimos cortos
-        const sinonimos = {
-            'aproximadamente': 'casi', 'posteriormente': 'luego', 'anteriormente': 'antes',
-            'considerablemente': 'mucho', 'significativamente': 'bastante', 'principalmente': 'sobre todo',
-            'específicamente': 'en concreto', 'particularmente': 'en especial', 'actualmente': 'hoy',
-            'adicionalmente': 'además', 'consecuentemente': 'por eso', 'eventualmente': 'al final',
-            'indudablemente': 'sin duda', 'probablemente': 'quizá', 'posiblemente': 'tal vez',
-            'fundamentalmente': 'en esencia', 'estructuralmente': 'de fondo', 'internacionalmente': 'en el mundo',
-            'económicamente': 'en lo económico', 'políticamente': 'en lo político',
-            'gubernamental': 'del gobierno', 'institucional': 'de las instituciones',
-            'organización': 'grupo', 'implementación': 'puesta en marcha', 'administración': 'gestión',
-            'transformación': 'cambio', 'participación': 'papel', 'colaboración': 'ayuda',
-            'investigación': 'estudio', 'información': 'datos', 'comunicación': 'aviso',
-            'responsabilidad': 'deber', 'sostenibilidad': 'equilibrio', 'vulnerabilidad': 'debilidad',
-            'productividad': 'rendimiento', 'competitividad': 'capacidad', 'gobernabilidad': 'gobierno',
-            'financiamiento': 'fondos', 'financiación': 'fondos', 'presupuesto': 'gasto',
-            'crecimiento': 'avance', 'desarrollo': 'progreso', 'estabilidad': 'calma',
-            'seguridad': 'amparo', 'ciudadanía': 'gente', 'delincuencia': 'crimen',
-            'criminalidad': 'crimen', 'inseguridad': 'miedo', 'violencia': 'agresión',
-            'población': 'gente', 'territorio': 'zona', 'región': 'zona', 'provincia': 'zona',
-            'municipio': 'ayuntamiento', 'comunidad': 'grupo', 'sociedad': 'gente',
-            'economía': 'economía', 'mercado': 'mercado', 'industria': 'industria',
-            'comercio': 'comercio', 'exportación': 'venta', 'importación': 'compra',
-            'producción': 'fabricación', 'distribución': 'reparto', 'consumo': 'gasto'
-        };
-        for (const [largo, corto] of Object.entries(sinonimos)) {
-            out = out.replace(new RegExp('\\b' + largo + '\\b', 'gi'), corto);
-        }
-        // 2) Dividir oraciones > 20 palabras por comas o puntos
-        const oraciones = out.split(/(?<=[.!?])\s+/);
-        const nuevas = oraciones.map(or => {
-            const palabras = or.split(/\s+/).filter(Boolean);
-            if (palabras.length <= 20) return or;
-            // Dividir por comas en trozos <= 20 palabras
-            const partes = or.split(/,\s+/);
-            const resultado = [];
-            let actual = [];
-            for (const parte of partes) {
-                const nPal = parte.split(/\s+/).filter(Boolean).length;
-                if (actual.length + nPal > 20 && actual.length > 0) {
-                    resultado.push(actual.join(', '));
-                    actual = [parte];
-                } else {
-                    actual.push(parte);
-                }
-            }
-            if (actual.length > 0) resultado.push(actual.join(', '));
-            return resultado.join('. ');
-        });
-        return nuevas.join(' ');
-    },
     cache: new Map(),
     
     async obtenerSinonimos(palabra) {
@@ -1587,7 +1586,7 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
                 { role: 'user', content: prompt }
             ], 3000);
             
-            let textoLimpio = rustWASM.cleanText(r.texto); textoLimpio = rustWASM.mejorarLegibilidad(textoLimpio);
+            let textoLimpio = rustWASM.cleanText(r.texto); textoLimpio = mejorarLegibilidad(textoLimpio);
             
             oc.innerHTML = `<div style="white-space:pre-wrap;">${textoLimpio}</div>`;
             meta.textContent = `🤖 ${r.proveedor} (${r.modelo}) · ${((Date.now() - t0) / 1000).toFixed(1)}s`;
