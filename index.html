@@ -1479,7 +1479,14 @@ Contexto Ecuador vs Alemania:
 Cierre:
 Ficha de Datos Clave:
 
-EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".`}`;
+EXTENSIÓN: 800-1000 palabras. NO uses asteriscos. Empieza con "Titular:".
+
+REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
+1. LEGIBILIDAD: Usa oraciones de máximo 18 palabras. Evita palabras de más de 10 letras cuando sea posible. Prefiere voz activa y frases directas.
+2. DATOS: Incluye al menos 3 cifras verificables (fechas, porcentajes, montos, cantidades) extraídas de las noticias. No inventes cifras.
+3. CITAS: Cita al menos 5 fuentes distintas con enlace, formato [Fuente](URL). Usa las fuentes de "DATOS REALES DE APIs PERIODÍSTICAS".
+4. ACTUALIDAD: Prioriza noticias de las últimas 48 horas. Descarta las de más de 72 horas.
+5. ESTRUCTURA: Usa párrafos de 3-4 oraciones. Incluye la "Ficha de Datos Clave" con al menos 5 datos numéricos.`}`;
             
             const r = await llamarIAParalelo([
                 { role: 'system', content: (window.EVO_PROMPTS && window.EVO_PROMPTS.prompts && window.EVO_PROMPTS.prompts.sistema) ? window.EVO_PROMPTS.prompts.sistema : 'Eres periodista alemán senior. Responde en español. NO uses asteriscos.' },
