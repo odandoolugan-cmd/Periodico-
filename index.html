@@ -1419,6 +1419,7 @@ function _reactVerificar(analisis, noticias, metricas) {
 
 // Agent-Verify: verificación cruzada de noticias contra 2+ fuentes
 async function agentVerify(noticias) {
+  window.EVO_VERIFY_DONE = false;
   const t0 = Date.now();
   const verificadas = [];
   for (const n of noticias.slice(0, 10)) {
@@ -1443,6 +1444,7 @@ async function agentVerify(noticias) {
   if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
     Diagnostico.log(`🔍 Agent-Verify: ${conFuentes}/${total} verificadas (${score}%) en ${ms}ms`, 'ok');
   }
+  window.EVO_VERIFY_DONE = true;
   return { verificadas: conFuentes, total, score, ms };
 }
 
