@@ -1664,6 +1664,10 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             document.getElementById('faseInfo').textContent = `✅ Completado en ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.proveedor}`;
             showToast(`✅ ${r.proveedor} · ${noticias.length} noticias · ${((Date.now() - t0) / 1000).toFixed(1)}s`);
             Diagnostico.log(`✅ ANÁLISIS COMPLETADO en ${((Date.now() - t0) / 1000).toFixed(1)}s`, 'ok');
+            // v1.0.48: recalcular Setun cuando el análisis termina (no solo con Auto-evolución)
+            if (window.SetunPeriodismo && typeof window.SetunPeriodismo.calcular === 'function') {
+              try { window.SetunPeriodismo.calcular(); } catch (e) {}
+            }
             // Guardar análisis en Vectorize (RAG)
             if (window.EvoGlobal && typeof EvoGlobal.ragIndex === 'function') {
               try { await EvoGlobal.ragIndex(textoLimpio, 'analisis_' + Date.now()); } catch (e) {}
