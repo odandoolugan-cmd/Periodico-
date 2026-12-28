@@ -1416,8 +1416,39 @@ function _reactVerificar(analisis, noticias, metricas) {
   return { ok: problemas.length === 0, motivo: problemas.join(', ') };
 }
 
+
+// Agent-Verify: verificación cruzada de noticias contra 2+ fuentes
+async function agentVerify(noticias) {
+  const t0 = Date.now();
+  const verificadas = [];
+  for (const n of noticias.slice(0, 10)) {
+    const titulo = (n.titulo || '').slice(0, 60);
+    if (!titulo) continue;
+    const [hn, wiki] = await Promise.all([
+      fetchConTimeout(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(titulo)}&hitsPerPage=3`, {}, 3000)
+        .then(r => r.json()).then(d => d.hits || []).catch(() => []),
+      fetchConTimeout(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(titulo)}&format=json&origin=*&srlimit=3`, {}, 3000)
+        .then(r => r.json()).then(d => d.query?.search || []).catch(() => [])
+    ]);
+    const fuentes = (hn.length > 0 ? 1 : 0) + (wiki.length > 0 ? 1 : 0);
+    verificadas.push({ titulo, fuentes });
+  }
+  const total = verificadas.length;
+  const conFuentes = verificadas.filter(v => v.fuentes >= 2).length;
+  const score = total > 0 ? Math.round((conFuentes / total) * 100) : 0;
+  const ms = Date.now() - t0;
+  if (window.EvoGlobal && EvoGlobal.registrarPaso) {
+    EvoGlobal.registrarPaso('Agent-Verify', `${conFuentes}/${total} (${score}%)`, ms);
+  }
+  if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
+    Diagnostico.log(`🔍 Agent-Verify: ${conFuentes}/${total} verificadas (${score}%) en ${ms}ms`, 'ok');
+  }
+  return { verificadas: conFuentes, total, score, ms };
+}
+
 async function agentReachReact(noticias, tema) {
   const scratch = [];
+  const _verify = await agentVerify(noticias);
   const t0 = Date.now();
 
   // Paso 1 — Thought: clasificar
@@ -1680,6 +1711,7 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             const temaFB = (typeof temaAuto !== 'undefined' && temaAuto) ? temaAuto : 'Ecuador';
             const t0FB = Date.now();
             const arData = await agentReach.buscarAmpliado(temaFB);
+            const _verifyData = await agentVerify([...(arData.hackerNews || []), ...(arData.wiki || []), ...(arData.github || [])]);
             const noticiasAR = [
                 ...(arData.github || []),
                 ...(arData.reddit || []),
