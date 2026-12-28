@@ -1654,12 +1654,12 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             core403M.registrar(temaAuto);
             document.getElementById('faseInfo').textContent = `✅ Completado en ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.proveedor}`;
             showToast(`✅ ${r.proveedor} · ${noticias.length} noticias · ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-            Diagnostico.log(`✅ ANÁLISIS COMPLETADO en ${((Date.now() - t0) / 1000).toFixed(1)}s`, 'ok');
-            // Agent-Verify: verificación cruzada en el flujo normal
+            // Agent-Verify: verificación cruzada en el flujo normal (ANTES de ANÁLISIS COMPLETADO)
             try {
               const _verify = await agentVerify(noticias);
               Diagnostico.log(`🔍 Agent-Verify: ${_verify.verificadas}/${_verify.total} (${_verify.score}%)`, 'ok');
             } catch (e) {}
+            Diagnostico.log(`✅ ANÁLISIS COMPLETADO en ${((Date.now() - t0) / 1000).toFixed(1)}s`, 'ok');
             // Guardar análisis en Vectorize (RAG)
             if (window.EvoGlobal && typeof EvoGlobal.ragIndex === 'function') {
               try { await EvoGlobal.ragIndex(textoLimpio, 'analisis_' + Date.now()); } catch (e) {}
