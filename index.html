@@ -1642,6 +1642,7 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
 4. ACTUALIDAD: Prioriza noticias de las últimas 48 horas. Descarta las de más de 72 horas.
 5. ESTRUCTURA: Usa párrafos de 3-4 oraciones. Incluye la "Ficha de Datos Clave" con al menos 5 datos numéricos.`}`;
             
+            window.EVO_VERIFY_DONE = false;
             const r = await llamarIAParalelo([
                 { role: 'system', content: (window.EVO_PROMPTS && window.EVO_PROMPTS.prompts && window.EVO_PROMPTS.prompts.sistema) ? window.EVO_PROMPTS.prompts.sistema : 'Eres periodista alemán senior. Responde en español. NO uses asteriscos.' },
                 { role: 'user', content: prompt }
