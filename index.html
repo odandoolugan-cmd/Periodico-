@@ -1646,6 +1646,12 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             ], 3000);
             
             let textoLimpio = rustWASM.cleanText(r.texto); textoLimpio = mejorarLegibilidad(textoLimpio);
+            // Agent-Verify: verificación cruzada ANTES de Auto-evolución
+            let _verify = null;
+            try {
+              _verify = await agentVerify(noticias);
+              Diagnostico.log(`🔍 Agent-Verify: ${_verify.verificadas}/${_verify.total} (${_verify.score}%)`, 'ok');
+            } catch (e) {}
             
             oc.innerHTML = `<div style="white-space:pre-wrap;">${textoLimpio}</div>`;
             meta.textContent = `🤖 ${r.proveedor} (${r.modelo}) · ${((Date.now() - t0) / 1000).toFixed(1)}s`;
@@ -1654,11 +1660,6 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             core403M.registrar(temaAuto);
             document.getElementById('faseInfo').textContent = `✅ Completado en ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.proveedor}`;
             showToast(`✅ ${r.proveedor} · ${noticias.length} noticias · ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-            // Agent-Verify: verificación cruzada en el flujo normal (ANTES de ANÁLISIS COMPLETADO)
-            try {
-              const _verify = await agentVerify(noticias);
-              Diagnostico.log(`🔍 Agent-Verify: ${_verify.verificadas}/${_verify.total} (${_verify.score}%)`, 'ok');
-            } catch (e) {}
             Diagnostico.log(`✅ ANÁLISIS COMPLETADO en ${((Date.now() - t0) / 1000).toFixed(1)}s`, 'ok');
             // Guardar análisis en Vectorize (RAG)
             if (window.EvoGlobal && typeof EvoGlobal.ragIndex === 'function') {
