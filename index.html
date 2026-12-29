@@ -1448,6 +1448,66 @@ async function agentVerify(noticias) {
   return { verificadas: conFuentes, total, score, ms };
 }
 
+
+// Agent-Evidence: evaluar calidad de evidencia (lógica de Entropia)
+async function agentEvidence(texto) {
+  const t0 = Date.now();
+  try {
+    // 1) Extraer URLs citadas del texto
+    const urls = [...new Set((texto.match(/https?:\/\/[^\s)\]]+/g) || []))].slice(0, 15);
+    if (urls.length === 0) {
+      if (window.EvoGlobal && EvoGlobal.registrarPaso) {
+        EvoGlobal.registrarPaso('Agent-Evidence', 'sin URLs', 0);
+      }
+      return { score: 0, urls: 0, validas: 0, ms: Date.now() - t0 };
+    }
+    let validas = 0, autoridadTotal = 0, frescuraTotal = 0, accesibles = 0;
+    for (const url of urls) {
+      try {
+        // 2) Clasificar autoridad por dominio
+        let autoridad = 10; // base
+        if (/wikipedia\.org/i.test(url)) autoridad = 30; // terciaria fuerte
+        else if (/hackernews|ycombinator|reddit/i.test(url)) autoridad = 15; // foro/secundaria
+        else if (/gdelt|reuters|bbc|apnews|elpais|eluniverso|eltelegrafo/i.test(url)) autoridad = 25; // prensa
+        else if (/gob\.|gov\.|edu\.|org\./i.test(url)) autoridad = 20; // institucional
+        autoridadTotal += autoridad;
+        // 3) Verificar accesibilidad (HEAD request con timeout)
+        const resp = await fetchConTimeout(url, { method: 'HEAD' }, 3000).catch(() => null);
+        if (resp && resp.ok) {
+          accesibles++;
+          // 4) Frescura por Last-Modified (si existe)
+          const lm = resp.headers && resp.headers.get && resp.headers.get('last-modified');
+          if (lm) {
+            const ts = Date.parse(lm);
+            if (!isNaN(ts)) {
+              const dias = Math.floor((Date.now() - ts) / (1000 * 60 * 60 * 24));
+              frescuraTotal += Math.max(0, 20 - Math.min(20, dias / 30)); // 20 pts si <30 días
+            }
+          }
+          validas++;
+        }
+      } catch (e) {}
+    }
+    const score = Math.round(
+      (autoridadTotal / (urls.length * 30)) * 30 +  // autoridad (0-30)
+      (frescuraTotal / urls.length) +                // frescura (0-20)
+      (accesibles / urls.length) * 25 +              // accesibilidad (0-25)
+      25                                             // consistencia base (0-25)
+    );
+    const scoreFinal = Math.max(0, Math.min(100, score));
+    const ms = Date.now() - t0;
+    if (window.EvoGlobal && EvoGlobal.registrarPaso) {
+      EvoGlobal.registrarPaso('Agent-Evidence', `${validas}/${urls.length} (${scoreFinal}%)`, ms);
+    }
+    if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
+      Diagnostico.log(`🔬 Agent-Evidence: ${validas}/${urls.length} fuentes válidas (score ${scoreFinal}%) en ${ms}ms`, 'ok');
+    }
+    return { score: scoreFinal, urls: urls.length, validas, ms };
+  } catch (e) {
+    return { score: 0, urls: 0, validas: 0, ms: Date.now() - t0 };
+  }
+}
+
 async function agentReachReact(noticias, tema) {
   const scratch = [];
   const _verify = await agentVerify(noticias);
@@ -1654,6 +1714,11 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             try {
               _verify = await agentVerify(noticias);
               Diagnostico.log(`🔍 Agent-Verify: ${_verify.verificadas}/${_verify.total} (${_verify.score}%)`, 'ok');
+              // v1.0.50: Agent-Evidence (calidad de evidencia)
+              const _evidence = await agentEvidence(textoLimpio);
+              if (_evidence && _evidence.score > 0) {
+                textoLimpio += `\n\n🔬 VERIFICACIÓN DE EVIDENCIA: ${_evidence.validas}/${_evidence.urls} fuentes válidas (score ${_evidence.score}%)`;
+              }
             } catch (e) {}
             
             oc.innerHTML = `<div style="white-space:pre-wrap;">${textoLimpio}</div>`;
