@@ -1453,29 +1453,25 @@ async function agentVerify(noticias) {
 async function agentEvidence(noticias) {
   const t0 = Date.now();
   try {
-    // 1) Extraer URLs de las noticias (no del texto)
     const urls = [...new Set((noticias || []).map(n => n.url).filter(Boolean))].slice(0, 15);
     if (urls.length === 0) {
       if (window.EvoGlobal && EvoGlobal.registrarPaso) {
         EvoGlobal.registrarPaso('Agent-Evidence', 'sin URLs', 0);
       }
-      return { score: 0, urls: 0, validas: 0, ms: Date.now() - t0 };
+      return { score: 0, urls: 0, validas: 0, noVerificables: 0, ms: Date.now() - t0 };
     }
-    let validas = 0, autoridadTotal = 0, frescuraTotal = 0, accesibles = 0;
+    let validas = 0, noVerificables = 0, autoridadTotal = 0, frescuraTotal = 0, accesibles = 0;
     for (const url of urls) {
       try {
-        // 2) Clasificar autoridad por dominio
         let autoridad = 10;
         if (/wikipedia\.org/i.test(url)) autoridad = 30;
         else if (/hackernews|ycombinator|reddit/i.test(url)) autoridad = 15;
         else if (/gdelt|reuters|bbc|apnews|elpais|eluniverso|eltelegrafo/i.test(url)) autoridad = 25;
         else if (/gob\.|gov\.|edu\.|org\./i.test(url)) autoridad = 20;
         autoridadTotal += autoridad;
-        // 3) Verificar accesibilidad (HEAD request con timeout)
         const resp = await fetchConTimeout(url, { method: 'HEAD' }, 3000).catch(() => null);
         if (resp && resp.ok) {
           accesibles++;
-          // 4) Frescura por Last-Modified (si existe)
           const lm = resp.headers && resp.headers.get && resp.headers.get('last-modified');
           if (lm) {
             const ts = Date.parse(lm);
@@ -1485,13 +1481,19 @@ async function agentEvidence(noticias) {
             }
           }
           validas++;
+        } else {
+          // CORS o timeout: no verificable (no penaliza el score)
+          noVerificables++;
         }
-      } catch (e) {}
+      } catch (e) {
+        noVerificables++;
+      }
     }
+    const totalConocido = validas + noVerificables;
     const score = Math.round(
       (autoridadTotal / (urls.length * 30)) * 30 +
-      (frescuraTotal / urls.length) +
-      (accesibles / urls.length) * 25 +
+      (frescuraTotal / (validas || 1)) +
+      (validas / (totalConocido || 1)) * 25 +
       25
     );
     const scoreFinal = Math.max(0, Math.min(100, score));
@@ -1500,9 +1502,13 @@ async function agentEvidence(noticias) {
       EvoGlobal.registrarPaso('Agent-Evidence', `${validas}/${urls.length} (${scoreFinal}%)`, ms);
     }
     if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
-      Diagnostico.log(`🔬 Agent-Evidence: ${validas}/${urls.length} fuentes válidas (score ${scoreFinal}%) en ${ms}ms`, 'ok');
+      Diagnostico.log(`🔬 Agent-Evidence: ${validas}/${urls.length} válidas, ${noVerificables} no verificables (score ${scoreFinal}%) en ${ms}ms`, 'ok');
     }
-    return { score: scoreFinal, urls: urls.length, validas, ms };
+    return { score: scoreFinal, urls: urls.length, validas, noVerificables, ms };
+  } catch (e) {
+    return { score: 0, urls: 0, validas: 0, noVerificables: 0, ms: Date.now() - t0 };
+  }
+};
   } catch (e) {
     return { score: 0, urls: 0, validas: 0, ms: Date.now() - t0 };
   }
