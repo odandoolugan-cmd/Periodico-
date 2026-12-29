@@ -1508,10 +1508,6 @@ async function agentEvidence(noticias) {
   } catch (e) {
     return { score: 0, urls: 0, validas: 0, noVerificables: 0, ms: Date.now() - t0 };
   }
-};
-  } catch (e) {
-    return { score: 0, urls: 0, validas: 0, ms: Date.now() - t0 };
-  }
 }
 
 async function agentReachReact(noticias, tema) {
