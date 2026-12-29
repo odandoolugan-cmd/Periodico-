@@ -1665,8 +1665,8 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             showToast(`✅ ${r.proveedor} · ${noticias.length} noticias · ${((Date.now() - t0) / 1000).toFixed(1)}s`);
             Diagnostico.log(`✅ ANÁLISIS COMPLETADO en ${((Date.now() - t0) / 1000).toFixed(1)}s`, 'ok');
             // v1.0.48: recalcular Setun cuando el análisis termina (no solo con Auto-evolución)
-            if (window.SetunPeriodismo && typeof window.SetunPeriodismo.calcular === 'function') {
-              try { window.SetunPeriodismo.calcular(); } catch (e) {}
+            if (window.SetunPeriodismo && typeof window.SetunPeriodismo.actualizarPanel === 'function') {
+              try { window.SetunPeriodismo.actualizarPanel(); } catch (e) {}
             }
             // Guardar análisis en Vectorize (RAG)
             if (window.EvoGlobal && typeof EvoGlobal.ragIndex === 'function') {
