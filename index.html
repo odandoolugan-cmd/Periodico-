@@ -1712,13 +1712,13 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             // Agent-Verify: verificación cruzada ANTES de Auto-evolución
             let _verify = null;
             try {
-              _verify = await agentVerify(noticias);
-              Diagnostico.log(`🔍 Agent-Verify: ${_verify.verificadas}/${_verify.total} (${_verify.score}%)`, 'ok');
-              // v1.0.50: Agent-Evidence (calidad de evidencia)
+              // v1.0.51: Agent-Evidence ANTES de Agent-Verify (para que ambos terminen antes de EVO_VERIFY_DONE)
               const _evidence = await agentEvidence(textoLimpio);
               if (_evidence && _evidence.score > 0) {
                 textoLimpio += `\n\n🔬 VERIFICACIÓN DE EVIDENCIA: ${_evidence.validas}/${_evidence.urls} fuentes válidas (score ${_evidence.score}%)`;
               }
+              _verify = await agentVerify(noticias);
+              Diagnostico.log(`🔍 Agent-Verify: ${_verify.verificadas}/${_verify.total} (${_verify.score}%)`, 'ok');
             } catch (e) {}
             
             oc.innerHTML = `<div style="white-space:pre-wrap;">${textoLimpio}</div>`;
