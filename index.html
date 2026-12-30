@@ -1735,6 +1735,10 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             if (window.SetunPeriodismo && typeof window.SetunPeriodismo.actualizarPanel === 'function') {
               try { window.SetunPeriodismo.actualizarPanel(); } catch (e) {}
             }
+            // v1.0.61: cerrarCiclo (merge de EVO_PASOS en agente_log + persistencia única)
+            if (window.EvoGlobal && typeof EvoGlobal.cerrarCiclo === 'function' && window.EVO_CICLO_ACTUAL) {
+              EvoGlobal.cerrarCiclo(window.EVO_CICLO_ACTUAL, window.EVO_PASOS || []).catch(() => {});
+            }
             // Guardar análisis en Vectorize (RAG)
             if (window.EvoGlobal && typeof EvoGlobal.ragIndex === 'function') {
               try { await EvoGlobal.ragIndex(textoLimpio, 'analisis_' + Date.now()); } catch (e) {}
