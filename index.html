@@ -1837,12 +1837,16 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
 5. ESTRUCTURA: Usa párrafos de 3-4 oraciones. Incluye la "Ficha de Datos Clave" con al menos 5 datos numéricos.`}`;
             
             window.EVO_VERIFY_DONE = false;
+            console.count('ruta_noticias');
             const r = await llamarIAParalelo([
                 { role: 'system', content: (window.EVO_PROMPTS && window.EVO_PROMPTS.prompts && window.EVO_PROMPTS.prompts.sistema) ? window.EVO_PROMPTS.prompts.sistema : 'Eres periodista alemán senior. Responde en español. NO uses asteriscos.' },
                 { role: 'user', content: prompt }
             ], 3000);
             
+            console.count('ruta_RAW');
+            console.log('[RAW r.texto]', JSON.stringify(r.texto).slice(0, 300));
             let textoLimpio = rustWASM.cleanText(r.texto);
+            console.log('[AFTER cleanText]', JSON.stringify(textoLimpio).slice(0, 300));
             // v1.0.67: MejoraTexto en 2º plano (Web Worker + fallback)
             textoLimpio = await mejorarTextoEn2Plano(textoLimpio);
             // Agent-Verify: verificación cruzada ANTES de Auto-evolución
