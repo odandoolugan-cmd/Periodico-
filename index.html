@@ -1892,6 +1892,7 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             } catch (e) {}
             
             oc.innerHTML = `<div style="white-space:pre-wrap;">${textoLimpio}</div>`;
+            console.log('[DOM TEXT]', JSON.stringify(oc.innerText.slice(0, 260)));
             meta.textContent = `🤖 ${r.proveedor} (${r.modelo}) · ${((Date.now() - t0) / 1000).toFixed(1)}s`;
             
             actualizarAnalisisAutomatico(textoLimpio);
