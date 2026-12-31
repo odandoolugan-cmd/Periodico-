@@ -1463,9 +1463,11 @@ async function agentEvidence(noticias) {
     // v1.0.65: calcular score SIN red (sin CORS), usando metadatos de noticias
     let autoridadTotal = 0, frescuraTotal = 0, validas = 0;
     const ahora = Date.now();
+    const _urlsVistas = new Set();
     for (const n of (noticias || []).slice(0, 15)) {
       const url = n.url || '';
-      if (!url) continue;
+      if (!url || _urlsVistas.has(url)) continue;
+      _urlsVistas.add(url);
       let autoridad = 10;
       if (/wikipedia\.org/i.test(url)) autoridad = 30;
       else if (/hackernews|ycombinator|reddit/i.test(url)) autoridad = 15;
