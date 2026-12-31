@@ -575,6 +575,137 @@ class RustWASM {
     }
 }
 
+// v1.0.67: Web Worker (Blob) para MejoraTexto en 2º plano (reglas deterministas)
+const _mejoraWorkerCode = `
+self.onmessage = function(e) {
+  const t = e.data && e.data.texto;
+  if (!t) { self.postMessage({ ok: false, error: 'sin texto' }); return; }
+  let out = t;
+  // (mismas reglas que mejorarLegibilidad, pero en el worker)
+  // 1) Limpieza: espacios dobles, puntuación
+  out = out.replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+  // 2) Sinónimos (lista reducida; el worker no tiene acceso al objeto original)
+  const sinonimos = {
+    'aproximadamente': 'casi', 'posteriormente': 'luego', 'anteriormente': 'antes',
+    'considerablemente': 'mucho', 'significativamente': 'bastante', 'principalmente': 'sobre todo',
+    'específicamente': 'en concreto', 'particularmente': 'en especial', 'actualmente': 'hoy',
+    'adicionalmente': 'además', 'consecuentemente': 'por eso', 'eventualmente': 'al final',
+    'indudablemente': 'sin duda', 'probablemente': 'quizá', 'posiblemente': 'tal vez',
+    'fundamentalmente': 'en esencia', 'estructuralmente': 'de fondo', 'internacionalmente': 'en el mundo',
+    'económicamente': 'en lo económico', 'políticamente': 'en lo político',
+    'gubernamental': 'del gobierno', 'institucional': 'de las instituciones',
+    'organización': 'grupo', 'implementación': 'puesta en marcha', 'administración': 'gestión',
+    'transformación': 'cambio', 'participación': 'papel', 'colaboración': 'ayuda',
+    'investigación': 'estudio', 'información': 'datos', 'comunicación': 'aviso',
+    'responsabilidad': 'deber', 'sostenibilidad': 'equilibrio', 'vulnerabilidad': 'debilidad',
+    'productividad': 'rendimiento', 'competitividad': 'capacidad', 'gobernabilidad': 'gobierno',
+    'financiamiento': 'fondos', 'financiación': 'fondos', 'presupuesto': 'gasto',
+    'crecimiento': 'avance', 'desarrollo': 'progreso', 'estabilidad': 'calma',
+    'seguridad': 'amparo', 'ciudadanía': 'gente', 'delincuencia': 'crimen',
+    'criminalidad': 'crimen', 'inseguridad': 'miedo', 'violencia': 'agresión',
+    'población': 'gente', 'territorio': 'zona', 'región': 'zona', 'provincia': 'zona',
+    'municipio': 'ayuntamiento', 'comunidad': 'grupo', 'sociedad': 'gente',
+    'economía': 'economía', 'mercado': 'mercado', 'industria': 'industria',
+    'comercio': 'comercio', 'exportación': 'venta', 'importación': 'compra',
+    'producción': 'fabricación', 'distribución': 'reparto', 'consumo': 'gasto'
+  };
+  for (const [largo, corto] of Object.entries(sinonimos)) {
+    out = out.replace(new RegExp('\\b' + largo + '\\b', 'gi'), corto);
+  }
+  // 3) Dividir oraciones > 20 palabras por comas o puntos
+  const oraciones = out.split(/(?<=[.!?])\\s+/);
+  const nuevas = oraciones.map(or => {
+    const palabras = or.split(/\\s+/).filter(Boolean);
+    if (palabras.length <= 20) return or;
+    const partes = or.split(/,\\s+/);
+    const resultado = [];
+    let actual = [];
+    for (const parte of partes) {
+      const nPal = parte.split(/\\s+/).filter(Boolean).length;
+      if (actual.length + nPal > 20 && actual.length > 0) {
+        resultado.push(actual.join(', '));
+        actual = [parte];
+      } else {
+        actual.push(parte);
+      }
+    }
+    if (actual.length > 0) resultado.push(actual.join(', '));
+    return resultado.join('. ');
+  });
+  out = nuevas.join(' ');
+  self.postMessage({ ok: true, texto: out });
+};
+`;
+let _mejoraWorker = null;
+function _obtenerMejoraWorker() {
+  if (_mejoraWorker) return _mejoraWorker;
+  try {
+    const blob = new Blob([_mejoraWorkerCode], { type: 'application/javascript' });
+    _mejoraWorker = new Worker(URL.createObjectURL(blob));
+  } catch (e) {
+    _mejoraWorker = null;
+  }
+  return _mejoraWorker;
+}
+// v1.0.67: MejoraTexto en 2º plano (Web Worker con timeout y fallback a mejorarLegibilidad)
+function mejorarTextoEn2Plano(texto) {
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const w = _obtenerMejoraWorker();
+    if (!w) {
+      // Fallback: mejorarLegibilidad en el hilo principal
+      try {
+        const out = (typeof mejorarLegibilidad === 'function') ? mejorarLegibilidad(texto) : texto;
+        const ms = Date.now() - t0;
+        if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', 'fallback (sin Worker)', ms);
+        resolve(out);
+      } catch (e) { resolve(texto); }
+      return;
+    }
+    let resuelto = false;
+    const timeout = setTimeout(() => {
+      if (resuelto) return;
+      resuelto = true;
+      // Timeout: fallback
+      try {
+        const out = (typeof mejorarLegibilidad === 'function') ? mejorarLegibilidad(texto) : texto;
+        const ms = Date.now() - t0;
+        if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', 'timeout (fallback)', ms);
+        resolve(out);
+      } catch (e) { resolve(texto); }
+    }, 3000);
+    w.onmessage = (e) => {
+      if (resuelto) return;
+      resuelto = true;
+      clearTimeout(timeout);
+      const ms = Date.now() - t0;
+      if (e.data && e.data.ok) {
+        if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', `ok (${ms}ms)`, ms);
+        resolve(e.data.texto);
+      } else {
+        // Fallback
+        try {
+          const out = (typeof mejorarLegibilidad === 'function') ? mejorarLegibilidad(texto) : texto;
+          if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', `error (fallback)`, ms);
+          resolve(out);
+        } catch (e) { resolve(texto); }
+      }
+    };
+    w.onerror = () => {
+      if (resuelto) return;
+      resuelto = true;
+      clearTimeout(timeout);
+      try {
+        const out = (typeof mejorarLegibilidad === 'function') ? mejorarLegibilidad(texto) : texto;
+        const ms = Date.now() - t0;
+        if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', 'error (fallback)', ms);
+        resolve(out);
+      } catch (e) { resolve(texto); }
+    };
+    w.postMessage({ texto });
+  });
+}
+
 // Parche C2: función global mejorarLegibilidad
 function mejorarLegibilidad(t) {
     if (!t) return t;
@@ -1711,7 +1842,9 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
                 { role: 'user', content: prompt }
             ], 3000);
             
-            let textoLimpio = rustWASM.cleanText(r.texto); textoLimpio = mejorarLegibilidad(textoLimpio);
+            let textoLimpio = rustWASM.cleanText(r.texto);
+            // v1.0.67: MejoraTexto en 2º plano (Web Worker + fallback)
+            textoLimpio = await mejorarTextoEn2Plano(textoLimpio);
             // Agent-Verify: verificación cruzada ANTES de Auto-evolución
             let _verify = null;
             try {
