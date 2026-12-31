@@ -671,6 +671,7 @@ function mejorarTextoEn2Plano(texto) {
         const out = (typeof mejorarLegibilidad === 'function') ? mejorarLegibilidad(texto) : texto;
         const ms = Date.now() - t0;
         if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', 'timeout (fallback)', ms);
+        console.info('[MejoraTexto ruta]', 'fallback:timeout', 'tiene_s_salida:', /s/i.test(out));
         resolve(out);
       } catch (e) { resolve(texto); }
     }, 3000);
@@ -688,6 +689,7 @@ function mejorarTextoEn2Plano(texto) {
         try {
           const out = (typeof mejorarLegibilidad === 'function') ? mejorarLegibilidad(texto) : texto;
           if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', `error (fallback)`, ms);
+          console.info('[MejoraTexto ruta]', 'fallback:error', 'tiene_s_salida:', /s/i.test(out));
           resolve(out);
         } catch (e) { resolve(texto); }
       }
