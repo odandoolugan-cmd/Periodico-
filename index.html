@@ -1460,51 +1460,50 @@ async function agentEvidence(noticias) {
       }
       return { score: 0, urls: 0, validas: 0, noVerificables: 0, ms: Date.now() - t0 };
     }
-    let validas = 0, noVerificables = 0, autoridadTotal = 0, frescuraTotal = 0, accesibles = 0;
-    for (const url of urls) {
-      try {
-        let autoridad = 10;
-        if (/wikipedia\.org/i.test(url)) autoridad = 30;
-        else if (/hackernews|ycombinator|reddit/i.test(url)) autoridad = 15;
-        else if (/gdelt|reuters|bbc|apnews|elpais|eluniverso|eltelegrafo/i.test(url)) autoridad = 25;
-        else if (/gob\.|gov\.|edu\.|org\./i.test(url)) autoridad = 20;
-        autoridadTotal += autoridad;
-        const resp = await fetchConTimeout(url, { method: 'HEAD' }, 3000).catch(() => null);
-        if (resp && resp.ok) {
-          accesibles++;
-          const lm = resp.headers && resp.headers.get && resp.headers.get('last-modified');
-          if (lm) {
-            const ts = Date.parse(lm);
-            if (!isNaN(ts)) {
-              const dias = Math.floor((Date.now() - ts) / (1000 * 60 * 60 * 24));
-              frescuraTotal += Math.max(0, 20 - Math.min(20, dias / 30));
-            }
+    // v1.0.65: calcular score SIN red (sin CORS), usando metadatos de noticias
+    let autoridadTotal = 0, frescuraTotal = 0, validas = 0;
+    const ahora = Date.now();
+    for (const n of (noticias || []).slice(0, 15)) {
+      const url = n.url || '';
+      if (!url) continue;
+      let autoridad = 10;
+      if (/wikipedia\.org/i.test(url)) autoridad = 30;
+      else if (/hackernews|ycombinator|reddit/i.test(url)) autoridad = 15;
+      else if (/gdelt|reuters|bbc|apnews|elpais|eluniverso|eltelegrafo/i.test(url)) autoridad = 25;
+      else if (/gob\.|gov\.|edu\.|org\./i.test(url)) autoridad = 20;
+      autoridadTotal += autoridad;
+      // Frescura: usar n.fecha (DD/MM/YYYY) si existe
+      let frescura = 10; // base (si no hay fecha)
+      if (n.fecha) {
+        const m = String(n.fecha).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (m) {
+          const fecha = new Date(parseInt(m[3],10), parseInt(m[2],10)-1, parseInt(m[1],10)).getTime();
+          if (!isNaN(fecha)) {
+            const dias = Math.floor((ahora - fecha) / (1000 * 60 * 60 * 24));
+            frescura = Math.max(0, 20 - Math.min(20, dias / 30)); // 20 pts si <30 días
           }
-          validas++;
-        } else {
-          // CORS o timeout: no verificable (no penaliza el score)
-          noVerificables++;
         }
-      } catch (e) {
-        noVerificables++;
       }
+      frescuraTotal += frescura;
+      // Accesibilidad: asumida 100% (la URL viene de una API que ya respondió)
+      validas++;
     }
-    const totalConocido = validas + noVerificables;
+    const total = Math.max(1, validas);
     const score = Math.round(
-      (autoridadTotal / (urls.length * 30)) * 30 +
-      (frescuraTotal / (validas || 1)) +
-      (validas / (totalConocido || 1)) * 25 +
-      25
+      (autoridadTotal / (total * 30)) * 30 +
+      (frescuraTotal / total) +
+      25 + // accesibilidad (asumida 100%)
+      25   // consistencia base
     );
     const scoreFinal = Math.max(0, Math.min(100, score));
     const ms = Date.now() - t0;
     if (window.EvoGlobal && EvoGlobal.registrarPaso) {
-      EvoGlobal.registrarPaso('Agent-Evidence', `${validas}/${urls.length} (${scoreFinal}%)`, ms);
+      EvoGlobal.registrarPaso('Agent-Evidence', `${validas}/${total} (${scoreFinal}%)`, ms);
     }
     if (typeof Diagnostico !== 'undefined' && Diagnostico.log) {
-      Diagnostico.log(`🔬 Agent-Evidence: ${validas}/${urls.length} válidas, ${noVerificables} no verificables (score ${scoreFinal}%) en ${ms}ms`, 'ok');
+      Diagnostico.log(`🔬 Agent-Evidence: ${validas}/${total} fuentes (score ${scoreFinal}%) en ${ms}ms`, 'ok');
     }
-    return { score: scoreFinal, urls: urls.length, validas, noVerificables, ms };
+    return { score: scoreFinal, urls: urls.length, validas, noVerificables: 0, ms };
   } catch (e) {
     return { score: 0, urls: 0, validas: 0, noVerificables: 0, ms: Date.now() - t0 };
   }
