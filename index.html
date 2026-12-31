@@ -1879,6 +1879,7 @@ REGLAS DE LEGIBILIDAD Y CALIDAD (obligatorias):
             console.log('[AFTER cleanText]', JSON.stringify(textoLimpio).slice(0, 300));
             // v1.0.67: MejoraTexto en 2º plano (Web Worker + fallback)
             textoLimpio = await mejorarTextoEn2Plano(textoLimpio);
+            console.log('[AFTER mejorarTextoEn2Plano]', JSON.stringify(textoLimpio).slice(0, 300));
             // Agent-Verify: verificación cruzada ANTES de Auto-evolución
             let _verify = null;
             try {
