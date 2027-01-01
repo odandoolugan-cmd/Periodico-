@@ -683,7 +683,7 @@ function mejorarTextoEn2Plano(texto) {
       const ms = Date.now() - t0;
       if (e.data && e.data.ok) {
         if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('MejoraTexto', `ok (${ms}ms)`, ms);
-        console.warn('[MejoraTexto ruta]', 'worker', 'tiene_s_salida:', /s/i.test(e.data.texto));
+        console.warn('[MejoraTexto worker sample]', JSON.stringify(String(e.data?.texto || '').slice(0, 220)));
         resolve(e.data.texto);
       } else {
         // Fallback
