@@ -883,7 +883,9 @@ const FallbackIA = {
             Diagnostico.log(`🧠 Rehumanizando texto (${textoOriginal.length} chars)…`, 'info');
             
             // === PASO 1: Humanización WASM Rust ===
+            console.log('[FB_BEFORE_HUM]', JSON.stringify(texto?.slice(0, 220)));
             texto = rustWASM.humanizarFinal(texto);
+            console.log('[FB_AFTER_HUM]', JSON.stringify(texto?.slice(0, 220)));
             Diagnostico.log(`🦀 WASM humanización aplicada`, 'ok');
             
             // === PASO 2: Sinónimos con Datamuse para palabras repetidas ===
@@ -962,6 +964,7 @@ const FallbackIA = {
             return texto;
         } catch(e) {
             console.error('❌ Error rehumanizando:', e);
+            console.log('[FB_ALT_BEFORE_HUM]', JSON.stringify(textoOriginal?.slice(0, 220)));
             return rustWASM.humanizarFinal(textoOriginal);
         }
     },
