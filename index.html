@@ -581,10 +581,12 @@ self.onmessage = function(e) {
   const t = e.data && e.data.texto;
   if (!t) { self.postMessage({ ok: false, error: 'sin texto' }); return; }
   let out = t;
-  // (mismas reglas que mejorarLegibilidad, pero en el worker)
   // 1) Limpieza: espacios dobles, puntuación
   out = out.replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
-  // 2) Sinónimos (lista reducida; el worker no tiene acceso al objeto original)
+  // 2) Sinónimos (con escapeRegex y \b en ambos lados)
+  function escapeRegex(str) {
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
   const sinonimos = {
     'aproximadamente': 'casi', 'posteriormente': 'luego', 'anteriormente': 'antes',
     'considerablemente': 'mucho', 'significativamente': 'bastante', 'principalmente': 'sobre todo',
@@ -610,18 +612,20 @@ self.onmessage = function(e) {
     'producción': 'fabricación', 'distribución': 'reparto', 'consumo': 'gasto'
   };
   for (const [largo, corto] of Object.entries(sinonimos)) {
-    out = out.replace(new RegExp('\\b' + largo + '\\b', 'gi'), corto);
+    if (!largo || !corto) continue;
+    const re = new RegExp('\\b' + escapeRegex(largo) + '\\b', 'gi');
+    out = out.replace(re, corto);
   }
   // 3) Dividir oraciones > 20 palabras por comas o puntos
-  const oraciones = out.split(/(?<=[.!?])\\s+/);
+  const oraciones = out.split(/(?<=[.!?])\s+/);
   const nuevas = oraciones.map(or => {
-    const palabras = or.split(/\\s+/).filter(Boolean);
+    const palabras = or.split(/\s+/).filter(Boolean);
     if (palabras.length <= 20) return or;
-    const partes = or.split(/,\\s+/);
+    const partes = or.split(/,\s+/);
     const resultado = [];
     let actual = [];
     for (const parte of partes) {
-      const nPal = parte.split(/\\s+/).filter(Boolean).length;
+      const nPal = parte.split(/\s+/).filter(Boolean).length;
       if (actual.length + nPal > 20 && actual.length > 0) {
         resultado.push(actual.join(', '));
         actual = [parte];
